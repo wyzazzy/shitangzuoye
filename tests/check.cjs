@@ -135,6 +135,14 @@ const f = env.read().feedbacks.at(-1);
 check('C6', '提交反馈', 'feedbacks +1、status=pending', `${beforeFb}->${env.read().feedbacks.length}, status=${f.status}`,
   env.read().feedbacks.length === beforeFb + 1 && f.status === 'pending');
 
+// C12 / 失败路径：反馈描述少于 5 字
+env.el('fbText').value = '太贵了';
+fire(env, 'submit-fb');
+const shortToast = lastToast(env);
+const shortCount = env.read().feedbacks.length;
+check('C12', '反馈描述过短', '提示至少 5 字且不写库', `${shortToast}; feedbacks=${shortCount}`,
+  shortToast.includes('至少写 5 个字') && shortCount === beforeFb + 1);
+
 // C7 / 第 7 步：切管理员
 fire(env, 'switch-role', { role: 'admin' });
 env.set("go('admin')");
@@ -188,4 +196,5 @@ check('C9', '切回学生', 'role=student 且进后台被拦', `role=${env.read(
   console.log('编号 | 步骤 | 期望 | 实际 | 结果');
   for (const r of results) console.log(r.join(' | '));
   console.log('合计:', results.filter(r => r[4] === 'PASS').length, '/', results.length, '通过');
+  if (results.some(r => r[4] !== 'PASS')) process.exitCode = 1;
 })();

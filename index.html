@@ -1702,7 +1702,8 @@ Object.assign(ACTIONS,{
     save(); closeModal(); render(); toast('已驳回该反馈','ok');
   },
   async 'del-meal'(el){
-    const i=db.meals.findIndex(m=>m.id===el.dataset.id); if(i<0)return;
+    const i=db.meals.findIndex(m=>m.id===el.dataset.id);
+    if(i<0){toast('未找到该就餐记录，可能已被删除','err');return}
     const name=db.meals[i].dishName;
     if(!await confirmBox('删除就餐记录？',`确认删除「${esc(name)}」的这条记录吗？删除后消费与营养会立即重算。`,'确认删除',true))return;
     db.meals.splice(i,1); save(); render(); toast(`已删除「${name}」的就餐记录`);

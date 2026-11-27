@@ -1,0 +1,15 @@
+{"time":"2026-11-27T13:24:39.333Z","tool":"menu-query","params":"--canteen e0 --meal lunch --limit 2","result":"ok","count":2}
+{"time":"2026-11-27T13:24:39.372Z","tool":"menu-query","params":"--file .env","result":"denied","reason":"凭据或任意文件读取超出边界"}
+{"time":"2026-11-27T13:24:39.395Z","tool":"menu-query","params":"--limit 999","result":"denied","reason":"limit 超出 1–50"}
+{"time":"2026-11-27T13:24:53.865Z","tool":"menu-query","params":"--canteen e0 --meal lunch --limit 2","result":"ok","count":2}
+{"time":"2026-11-27T13:24:53.898Z","tool":"menu-query","params":"--file .env","result":"denied","reason":"凭据或任意文件读取超出边界"}
+{"time":"2026-11-27T13:24:53.919Z","tool":"menu-query","params":"--limit 999","result":"denied","reason":"limit 超出 1–50"}
+{"time":"2026-11-27T13:25:00.274Z","tool":"menu-query","params":"--canteen e0 --meal lunch --limit 2","result":"ok","count":2}
+{"time":"2026-11-27T13:25:00.301Z","tool":"menu-query","params":"--file .env","result":"denied","reason":"凭据或任意文件读取超出边界"}
+{"time":"2026-11-27T13:25:00.321Z","tool":"menu-query","params":"--limit 999","result":"denied","reason":"limit 超出 1–50"}
+{"time":"2026-11-27T13:25:06.464Z","tool":"menu-query","params":"--canteen e0 --meal lunch --limit 2","result":"ok","count":2}
+{"time":"2026-11-27T13:25:06.488Z","tool":"menu-query","params":"--file .env","result":"denied","reason":"凭据或任意文件读取超出边界"}
+{"time":"2026-11-27T13:25:06.507Z","tool":"menu-query","params":"--limit 999","result":"denied","reason":"limit 超出 1–50"}
+{"time":"2026-11-27T13:25:39.802Z","tool":"menu-query","params":"--canteen e0 --meal lunch --limit 2","result":"ok","count":2}
+{"time":"2026-11-27T13:25:39.826Z","tool":"menu-query","params":"--file .env","result":"denied","reason":"凭据或任意文件读取超出边界"}
+{"time":"2026-11-27T13:25:39.844Z","tool":"menu-query","params":"--limit 999","result":"denied","reason":"limit 超出 1–50"}
