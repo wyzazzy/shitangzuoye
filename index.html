@@ -567,6 +567,26 @@ input, select, textarea{border-color:var(--line) !important}
 /* 菜品封面去掉大号首字，只留纯色块与角标 */
 .dish .cover span{display:none}
 .dish .cover{height:96px}
+/* 登录门：内容超出视口时可滚动，移动端压缩间距避免按钮被裁 */
+.gate{display:flex; flex-direction:column; align-items:center; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:24px 16px calc(24px + env(safe-area-inset-bottom))}
+.gate-box{margin:auto 0; flex-shrink:0}
+@media(max-width:700px){
+  .gate{padding:12px 12px calc(16px + env(safe-area-inset-bottom))}
+  .gate-box{padding:22px 16px; border-radius:16px; box-shadow:0 16px 40px rgba(22,22,22,.06)}
+  .gate-head{margin-bottom:16px}
+  .gate-head .logo{width:52px; height:52px; font-size:26px; border-radius:14px; margin-bottom:10px}
+  .gate-head h1{font-size:24px}
+  .gate-head p{font-size:12.5px; line-height:1.6; margin-top:5px}
+  .role-grid{gap:10px; margin:14px 0}
+  .role-card{padding:14px 15px}
+  .role-card .ic{font-size:21px}
+  .role-card b{font-size:15px; margin:4px 0 2px}
+  .role-card small{font-size:12px; line-height:1.55}
+  .field{margin-bottom:10px}
+  .field label{font-size:12.5px; margin-bottom:4px}
+  .field input{padding:10px 13px; font-size:14px}
+  .gate-tip{margin-top:14px; padding-top:10px; font-size:11.5px; line-height:1.6}
+}
 </style>
 </head>
 <body>
