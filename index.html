@@ -811,27 +811,27 @@ const CANTEENS=[
   hours:'早餐 6:30–9:00 ｜ 午餐 11:00–13:00 ｜ 晚餐 17:00–19:30',
   desc:'南区宿舍同学的一日三餐首选。基础家常菜齐全、价格亲民，烧鸭饭与三及第汤粉常年排队，赶时间窗口出餐很快。',
   wins:'自选称重餐、广式烧腊、麻辣烫、手工云吞、盖浇饭、石锅拌饭、炸鸡汉堡、水果捞',
-  gram:['#0EA5E9','#14B8A6']},
+  gram:['#E2703A','#F0A03C']},
  {id:'e0',code:'E-0',name:'E-0 食堂',area:'E 区 · 北区主食堂',tag:'规模最大 · 口味丰富',
   hours:'早餐 6:30–9:00 ｜ 午餐 10:30–13:30 ｜ 晚餐 16:30–20:00',
   desc:'全校规模最大的学生食堂，多层就餐区、座位充足。川湘粤菜系都有，自选餐、麻辣香锅、煲仔饭是三大人气担当。',
   wins:'自选餐、麻辣香锅、煲仔饭、面食、小炒、卤味',
-  gram:['#0284C7','#0EA5E9']},
+  gram:['#C85F2C','#E2703A']},
  {id:'e00',code:'E-00',name:'E-00 西餐厅',area:'北区 18 栋一层',tag:'西餐 · 咖啡 · 宵夜',
   hours:'早餐 7:00–9:00 ｜ 午餐 11:30–13:30 ｜ 晚餐 17:00–19:00 ｜ 宵夜 19:00–22:00',
   desc:'装修简约，有沙发卡座与吧台，适合自习、约会和小聚。供应扒类、焗饭意面、咖啡甜品，晚上还有宵夜时段。',
   wins:'黑椒牛扒、焗饭意面、汉堡炸物、咖啡、甜品、沙拉轻食',
-  gram:['#2563EB','#22D3EE']},
+  gram:['#B26A2E','#F0A03C']},
  {id:'c00',code:'C-00',name:'C-00 湖景食堂',area:'C 区 · 图书馆旁',tag:'临湖景观 · 拍照打卡',
   hours:'早茶 7:00–10:00 ｜ 午餐 11:00–13:30 ｜ 晚餐 17:00–20:00',
   desc:'环境最好的食堂，靠窗位置可以看见湖景，很多人专程来拍照。粤式早茶、烧腊、铁板烧做得精致，适合慢下来吃一顿。',
   wins:'粤式早茶、烧腊、铁板烧、干锅、轻食套餐',
-  gram:['#0EA5E9','#22D3EE']},
+  gram:['#E2703A','#FFD08A']},
  {id:'zy',code:'竹韵',name:'竹韵食堂',area:'D 区 · 竹韵（教工 + 学生共用）',tag:'烧烤 · 烤鱼 · 聚餐',
   hours:'午餐 11:00–13:30 ｜ 晚餐 16:30–21:00 ｜ 夜宵烧烤至 22:30',
   desc:'教工食堂，学生同样可以就餐。设有火锅与烧烤档口，菜式最多、口味偏重，糖醋排骨、顺德捞鸡、烤鱼都是招牌，宿舍聚餐首选。',
   wins:'广式烧腊、烤鱼烧烤、小炒、火锅、水煮牛肉、顺德捞鸡',
-  gram:['#16A085','#4ADE80']}
+  gram:['#8A5A2B','#E2703A']}
 ];
 
 // id, 食堂, 名称, 品类, 供餐时段
@@ -1105,11 +1105,11 @@ function confirmBox(title,msg,okText,danger){
    ⑤ 路由状态
    ========================================================= */
 const NAVS=[
- {v:'menu',n:'🍚 今日菜单'},
- {v:'rank',n:'🏆 口碑排行'},
- {v:'feedback',n:'💬 意见反馈'},
- {v:'stats',n:'📊 消费与营养'},
- {v:'admin',n:'🛠 管理后台',guard:'admin'}
+ {v:'menu',n:'今日菜单'},
+ {v:'rank',n:'口碑排行'},
+ {v:'feedback',n:'意见反馈'},
+ {v:'stats',n:'消费与营养'},
+ {v:'admin',n:'管理后台',guard:'admin'}
 ];
 const state={view:'menu',arg:null,q:'',meal:'auto',cid:'all',tag:'all',sort:'hot',win:0};
 function currentMeal(){
@@ -1130,7 +1130,7 @@ function renderNav(){
     .map(n=>`<button class="${state.view===n.v?'on':''}" data-act="go" data-view="${n.v}">${n.n}</button>`).join('');
   const p=db.profile,ntop=esc((p.nickname||'同学').slice(0,1));
   $('#ava').textContent=ntop;
-  $('#ava').style.background=isAdmin()?'linear-gradient(135deg,#1E3A8A,#2563EB)':'var(--grad)';
+  $('#ava').style.background=isAdmin()?'#8A5A2B':'var(--accent)';
   $('#meName').textContent=esc(p.nickname||'同学');
   $('#meRole').textContent=isAdmin()?'食堂管理员':'学生';
 }
@@ -1268,7 +1268,7 @@ function dishCard(d){
         <span style="display:flex;align-items:center;gap:6px">${stars(r,'13px')}<span class="tiny num" style="color:var(--t3)">${rt?r.toFixed(1)+' ('+rt+')':'暂无'}</span></span>
       </div>
       <div class="acts">
-        <button class="btn sm primary" data-act="eat" data-id="${d.id}">🍚 我吃了这道菜</button>
+        <button class="btn sm primary" data-act="eat" data-id="${d.id}">我吃了这道菜</button>
         <button class="btn sm ghost" data-act="fav" data-id="${d.id}">${fav?'★ 已收藏':'☆ 收藏'}</button>
       </div>
     </div>
@@ -1348,8 +1348,8 @@ dish:{
             <div><small class="muted tiny">支付方式</small><b style="display:block;font-size:15px">校园卡 / 微信 / 支付宝</b></div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <button class="btn primary" data-act="eat" data-id="${d.id}">🍚 我吃了这道菜</button>
-            <button class="btn green" data-act="open-review" data-id="${d.id}">⭐ 给这道菜打分</button>
+            <button class="btn primary" data-act="eat" data-id="${d.id}">我吃了这道菜</button>
+            <button class="btn green" data-act="open-review" data-id="${d.id}">给这道菜打分</button>
           </div>
         </div>
       </div>
@@ -1357,7 +1357,7 @@ dish:{
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center">
         <div>
           <h4 style="font-size:15px;font-weight:700;margin-bottom:12px">营养结构（按热量占比）</h4>
-          ${[['蛋白质',d.protein,pk,'var(--grad)'],['脂肪',d.fat,fk,'linear-gradient(90deg,#0284C7,#7DD3FC)'],['碳水化合物',d.carb,ck,'linear-gradient(90deg,#16A085,#4FD1B0)']]
+          ${[['蛋白质',d.protein,pk,'var(--grad)'],['脂肪',d.fat,fk,'linear-gradient(90deg,#F0A03C,#FFD08A)'],['碳水化合物',d.carb,ck,'linear-gradient(90deg,#C85F2C,#E2703A)']]
             .map(([n,g,k,bg])=>`<div style="margin-bottom:11px">
               <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px">
                 <span>${n} <b class="num">${g} g</b></span><span class="muted num">${Math.round(k/tk*100)}%</span>
@@ -1422,7 +1422,7 @@ rank:{
 
     ${top.length?`<div class="section-title"><div><h2>🏅 前三强</h2><div class="sub">${cid==='all'?'全校范围':esc(C(cid).name)+' 范围'}评分最高的三个窗口</div></div></div>
     <div class="grid g3">${top.map((x,i)=>`
-      <div class="card anim" style="padding:0;overflow:hidden;border:2px solid ${['#0EA5E9','#7DD3FC','#5EEAD4'][i]};box-shadow:0 12px 30px rgba(14,165,233,.14)">
+      <div class="card anim" style="padding:0;overflow:hidden;border:2px solid ${['#E2703A','#F0A03C','#FFD08A'][i]};box-shadow:0 12px 30px rgba(226,112,58,.10)">
         <div style="padding:20px 22px 6px;display:flex;align-items:center;gap:10px">
           <span style="font-size:30px">${medal[i]}</span>
           <div><b style="font-size:18px">${esc(x.w.name)}</b><div class="tiny muted">${esc(x.c.name)} · ${esc(x.w.cat)}</div></div>
@@ -1487,7 +1487,7 @@ feedback:{
     </div>
 
     ${isAdmin()?'':`<div class="card" style="padding:26px;margin-bottom:24px">
-      <h2 style="font-size:19px;font-weight:700;margin-bottom:14px">📝 我要提意见</h2>
+      <h2 style="font-size:19px;font-weight:700;margin-bottom:14px">我要提意见</h2>
       <div class="grid g2" style="margin-bottom:14px">
         <div class="field" style="margin:0">
           <label>反馈窗口</label>
@@ -1512,7 +1512,7 @@ feedback:{
       </div>
     </div>`}
 
-    ${isAdmin()?`<div class="section-title"><div><h2>🔔 待受理 <span class="tag amber">${pendings.length}</span></h2>
+    ${isAdmin()?`<div class="section-title"><div><h2>待受理 <span class="tag amber">${pendings.length}</span></h2>
       <div class="sub">受理后同学能立刻看到回复；驳回需要给出理由</div></div></div>
       ${pendings.length?`<div class="rows">${pendings.map(f=>{
         const w=W(f.windowId),c=C(w.canteenId);
@@ -1532,7 +1532,7 @@ feedback:{
         `<div class="empty"><div class="ic">✅</div><b>暂时没有待处理的反馈</b><small>同学们这个月都很满意</small></div>`}`:''}
 
     <div class="section-title">
-      <div><h2>📮 全部反馈 <span class="tiny muted">（${mineAll.length}）</span></h2>
+      <div><h2>全部反馈 <span class="tiny muted">（${mineAll.length}）</span></h2>
       <div class="sub">${isAdmin()?'师生提交的全部意见与处理结果':'点击查看管理员的回复进度'}</div></div>
       <select class="sel" data-act="set-fbstatus">
         <option value="all" ${st==='all'?'selected':''}>全部状态</option>
@@ -1601,7 +1601,7 @@ stats:{
     <div class="anim" style="margin:26px 0 18px">
       <span class="eyebrow">MY STATS</span>
       <h1 style="font-size:32px;font-weight:800;letter-spacing:-.7px">我的消费与营养</h1>
-      <p class="muted" style="margin-top:7px">在菜单页点「🍚 我吃了这道菜」即可打卡，这里会自动累计金额、热量与三大营养素。</p>
+      <p class="muted" style="margin-top:7px">在菜单页点「我吃了这道菜」即可打卡，这里会自动累计金额、热量与三大营养素。</p>
     </div>
 
     <div class="grid g4" style="margin-bottom:22px">
@@ -1630,11 +1630,11 @@ stats:{
       <div class="card">
         <h3 style="font-size:17px;font-weight:700;margin-bottom:16px">本月三大营养素结构</h3>
         <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
-          <div class="ring" style="background:conic-gradient(#0EA5E9 0 ${a}%, #0284C7 ${a}% ${a+bTmp}%, #16A085 ${a+bTmp}% 100%)">
+          <div class="ring" style="background:conic-gradient(#E2703A 0 ${a}%, #F0A03C ${a}% ${a+bTmp}%, #C85F2C ${a+bTmp}% 100%)">
             <div class="cap"><b>${Math.round(tk)}</b><small>本月 kcal</small></div>
           </div>
           <div class="legend" style="flex:1;min-width:180px">
-            ${[['蛋白质',pBlock,pk,'#0EA5E9'],['脂肪',fBlock,fk,'#0284C7'],['碳水化合物',cBlock,ck,'#16A085']]
+            ${[['蛋白质',pBlock,pk,'#E2703A'],['脂肪',fBlock,fk,'#F0A03C'],['碳水化合物',cBlock,ck,'#C85F2C']]
               .map(([n,g,k,color])=>`<div class="item"><span class="dot" style="background:${color}"></span>
                 <span>${n}</span><b class="num">${Math.round(g)} g · ${Math.round(k/tk*100)}%</b></div>`).join('')}
             <div class="sep" style="margin:10px 0"></div>
@@ -1647,7 +1647,7 @@ stats:{
     <div class="grid g2" style="margin-bottom:22px">
       <div class="card">
         <h3 style="font-size:17px;font-weight:700;margin-bottom:14px">本月食堂消费分布</h3>
-        ${cRows.length?cRows.map(([cid,v])=>{const c=C(cid)||{name:'未知',gram:['#0EA5E9','#14B8A6']};
+        ${cRows.length?cRows.map(([cid,v])=>{const c=C(cid)||{name:'未知',gram:['#E2703A','#F0A03C']};
           return`<div style="margin-bottom:12px">
             <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px">
               <span>${esc(c.name)}</span><b class="num">${money(v)}</b></div>
@@ -1712,13 +1712,13 @@ admin:{
     </div>
 
     <div class="grid g4" style="margin-bottom:22px">
-      <div class="stat"><div class="lb">🍲 在售菜品</div><div class="vl" style="color:var(--orange)">${liveDishes().length}</div>
+      <div class="stat"><div class="lb">在售菜品</div><div class="vl" style="color:var(--orange)">${liveDishes().length}</div>
         <div class="ds">共 ${db.dishes.length} 道（含下架）</div></div>
-      <div class="stat green"><div class="lb">⭐ 今日评价</div><div class="vl" style="color:var(--green)">${revToday}</div>
+      <div class="stat green"><div class="lb">今日评价</div><div class="vl" style="color:var(--green)">${revToday}</div>
         <div class="ds">累计 ${db.reviews.filter(r=>!r.removed).length} 条</div></div>
-      <div class="stat amber"><div class="lb">📮 待处理反馈</div><div class="vl" style="color:#0E7490">${pending.length}</div>
+      <div class="stat amber"><div class="lb">待处理反馈</div><div class="vl" style="color:#0E7490">${pending.length}</div>
         <div class="ds">共 ${db.feedbacks.length} 条反馈</div></div>
-      <div class="stat blue"><div class="lb">🍚 本月打卡</div><div class="vl" style="color:var(--info)">${eatMonth}</div>
+      <div class="stat blue"><div class="lb">本月打卡</div><div class="vl" style="color:var(--info)">${eatMonth}</div>
         <div class="ds">累计 ${db.meals.length} 次就餐</div></div>
     </div>
 
@@ -1760,7 +1760,7 @@ admin:{
 
     <div class="grid g2">
       <div class="card">
-        <h2 style="font-size:18px;font-weight:700;margin-bottom:14px">📮 待受理反馈 <span class="tag amber">${pending.length}</span></h2>
+        <h2 style="font-size:18px;font-weight:700;margin-bottom:14px">待受理反馈 <span class="tag amber">${pending.length}</span></h2>
         ${pending.length?`<div class="rows">${pending.slice(0,6).map(f=>{const w=W(f.windowId),c=C(w.canteenId);
           return`<div class="row" style="align-items:flex-start;flex-direction:column;gap:8px">
             <div style="display:flex;gap:8px;flex-wrap:wrap;width:100%">
@@ -1776,7 +1776,7 @@ admin:{
           `<div class="empty" style="padding:34px"><div class="ic">✅</div><b>暂无待处理反馈</b></div>`}
       </div>
       <div class="card">
-        <h2 style="font-size:18px;font-weight:700;margin-bottom:14px">🕘 处理记录 <span class="tiny muted">（${logs.length}）</span></h2>
+        <h2 style="font-size:18px;font-weight:700;margin-bottom:14px">处理记录 <span class="tiny muted">（${logs.length}）</span></h2>
         ${logs.length?`<div style="position:relative;padding-left:20px">
           <div style="position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--orange),rgba(20,184,166,.25))"></div>
           ${logs.slice(0,12).map(l=>`<div style="position:relative;margin-bottom:16px">
