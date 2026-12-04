@@ -10,20 +10,20 @@
    ① CSS 设计系统：变量
    ========================================================= */
 :root{
-  --orange:#1F4D3D; --amber:#4A6B5A; --green:#2F6B52;
-  --bg:#F6F6F3; --card:#FFFFFF; --cream:#EFEFEA;
-  --t1:#161616; --t2:#5A5A55; --t3:#8C8C85;
-  --ok:#2F6B52; --danger:#A33A32; --warn:#8A6A2F; --info:#37505E;
-  --accent:#1F4D3D; --line:#E4E4DE;
-  --r-lg:16px; --r:12px; --r-sm:8px; --r-xs:6px;
-  --sh-xs:0 1px 2px rgba(22,22,22,.04);
-  --sh-sm:0 1px 2px rgba(22,22,22,.04);
-  --sh:0 10px 28px rgba(22,22,22,.06);
-  --sh-lg:0 20px 48px rgba(22,22,22,.08);
+  --orange:#E2703A; --amber:#F0A03C; --green:#5C8A4A;
+  --bg:#FFF8E8; --card:#FFFFFF; --cream:#FFF1D6;
+  --t1:#3B2A1A; --t2:#7A6552; --t3:#A89684;
+  --ok:#5C8A4A; --danger:#C94F3D; --warn:#B26A2E; --info:#B26A2E;
+  --accent:#E2703A; --line:#F0E3C9;
+  --r-lg:20px; --r:16px; --r-sm:12px; --r-xs:8px;
+  --sh-xs:0 1px 2px rgba(180,120,50,.05);
+  --sh-sm:0 2px 8px rgba(180,120,50,.07);
+  --sh:0 10px 28px rgba(180,120,50,.10);
+  --sh-lg:0 20px 48px rgba(180,120,50,.14);
   --ease:cubic-bezier(.22,.86,.36,1);
   --t:.22s var(--ease);
-  --grad:#1F4D3D;
-  --grad-soft:#F4F4EF;
+  --grad:#E2703A;
+  --grad-soft:#FFF6E3;
   --nav-h:70px;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -587,6 +587,96 @@ input, select, textarea{border-color:var(--line) !important}
   .field input{padding:10px 13px; font-size:14px}
   .gate-tip{margin-top:14px; padding-top:10px; font-size:11.5px; line-height:1.6}
 }
+/* ===== 暖黄外卖风主题：奶油底 + 焦糖橙 + 白卡片 ===== */
+body{background:#FFF8E8}
+.topbar{background:rgba(255,248,232,.92); border-bottom:1px solid #F3E6CC}
+.topbar.scrolled{background:rgba(255,248,232,.97); box-shadow:0 1px 0 #F3E6CC, 0 6px 18px rgba(226,112,58,.06)}
+.brand .logo{background:#E2703A; color:#fff}
+.navs button{color:#7A6552}
+.navs button:hover{background:#FFF1D6; color:#C85F2C}
+.navs button.on{background:#E2703A; color:#fff}
+.searchbar{background:#fff; border:1px solid #F0E3C9; border-radius:999px}
+.searchbar:focus-within{border-color:#E2703A; box-shadow:0 0 0 3px rgba(226,112,58,.12)}
+.me{background:#fff; border:1px solid #F0E3C9; border-radius:999px}
+.me:hover{border-color:#E2703A}
+.me .ava{background:#E2703A; color:#fff}
+.gate{background:#FFF3D6}
+.gate-box{background:#fff; border:1px solid #F3E6CC; border-radius:20px; box-shadow:0 24px 60px rgba(180,120,50,.10)}
+.gate-head .logo{background:#E2703A; color:#fff}
+.role-card{background:#FFFBF0; border:1px solid #F3E6CC; border-radius:14px}
+.role-card:hover{border-color:#E8C99A}
+.role-card.on{border-color:#E2703A; box-shadow:0 0 0 1px #E2703A inset; background:#fff}
+.field input, textarea.ta{background:#fff; border:1px solid #F0E3C9; border-radius:10px}
+.field input:focus, textarea.ta:focus{border-color:#E2703A; box-shadow:0 0 0 3px rgba(226,112,58,.12)}
+.hero{background:linear-gradient(120deg,#FFF0C9,#FFE1A6); color:#3B2A1A; border:1px solid #F5DFAE; box-shadow:none}
+.hero-txt h1{color:#3B2A1A}
+.hero-txt p{color:#7A6552}
+.hero-txt .kick{color:#C85F2C}
+.hero-btns .btn{background:#fff; color:#3B2A1A; border:1px solid #F0DDB4}
+.hero-btns .btn.solid{background:#E2703A; color:#fff; border-color:#E2703A}
+.hero-btns .btn.solid:hover{background:#C85F2C; border-color:#C85F2C}
+.hero-btns .btn:hover{border-color:#E2703A}
+.hero-dish{background:#fff; border:1px solid #F5DFAE}
+.hero-dish .cover{background:linear-gradient(135deg,#FFD79A,#FFC46B) !important; color:#8A4A1E !important}
+.hero-dish .info .price{color:#E2703A}
+.cover{background:linear-gradient(135deg,#FFE9BE,#FFD08A) !important; color:#A45B22 !important}
+.cant .top{background:linear-gradient(135deg,#FFE7B8,#FFD08A) !important; color:#3B2A1A !important; border-bottom:1px solid #F5DFAE}
+.cant .top h3{color:#3B2A1A}
+.cant .top .code{color:#8A4A1E; opacity:.75}
+.cant .top .area{color:#7A6552; opacity:1}
+.toolbar{background:rgba(255,255,255,.94); border:1px solid #F3E6CC}
+.chip{background:#fff; border:1px solid #F0E3C9; border-radius:999px}
+.chip:hover{border-color:#E2703A; color:#C85F2C}
+.chip.on{background:#E2703A; border-color:#E2703A; color:#fff}
+select.sel{background:#fff; border:1px solid #F0E3C9; border-radius:999px}
+select.sel:focus{border-color:#E2703A; box-shadow:0 0 0 3px rgba(226,112,58,.12)}
+.btn{border-radius:10px}
+.btn.primary{background:#E2703A; color:#fff}
+.btn.primary:hover{background:#C85F2C}
+.btn.green{background:#5C8A4A}
+.btn.danger{background:#C94F3D}
+.btn.ghost{background:#fff; border:1px solid #F0E3C9}
+.btn.ghost:hover{border-color:#E2703A}
+.card{background:#fff; border:1px solid #F3E6CC; border-radius:16px}
+.card:hover{border-color:#E8C99A}
+.tag{background:#FFF1D6; border:1px solid #F5DFAE; color:#C85F2C; border-radius:8px}
+.tag.green{background:#EDF3E6; border-color:#D9E6CB; color:#5C8A4A}
+.tag.red{background:#FBEDE8; border-color:#F2D6CB; color:#C94F3D}
+.tag.blue{background:#FFF3E0; border-color:#F5DFAE; color:#B26A2E}
+.tag.amber{background:#FFF1D6; border-color:#F5DFAE; color:#B26A2E}
+.eyebrow{color:#C85F2C; background:none}
+.dish{border:1px solid #F3E6CC; border-radius:16px}
+.dish:hover{border-color:#E8C99A}
+.dish .cover{background:linear-gradient(135deg,#FFE9BE,#FFD08A) !important}
+.dish .cover .badge{background:#fff; color:#C85F2C; border:1px solid #F5DFAE}
+.dish .cover .kcal{background:rgba(59,42,26,.72)}
+.dish .price{color:#E2703A}
+.cant{border:1px solid #F3E6CC; border-radius:16px}
+.cant:hover{border-color:#E8C99A}
+.row{background:#fff; border:1px solid #F3E6CC; border-radius:12px}
+.row:hover{border-color:#E8C99A}
+.empty{background:#FFFDF6; border:1px dashed #EBD9B6}
+.stat{background:#fff; border:1px solid #F3E6CC; border-radius:16px}
+.stat::before{background:#E2703A}
+.stat.green::before{background:#5C8A4A}
+.stat.blue::before{background:#B26A2E}
+.stat.amber::before{background:#F0A03C}
+.bar{background:#FFF1D6}
+.bar>i{background:#E2703A}
+.bar.green>i{background:#5C8A4A}
+.bar.blue>i{background:#B26A2E}
+.bars .col .b{background:#E2703A}
+.ring{filter:saturate(.85)}
+.stars i{background:none; color:#E2703A; -webkit-text-fill-color:#E2703A}
+.stars i.off{color:#E7DCC8; -webkit-text-fill-color:#E7DCC8}
+.pick button.on{color:#E2703A}
+.toast{background:#3B2A1A; color:#fff}
+.toast.ok{background:#5C8A4A}
+.toast.err{background:#C94F3D}
+.footer{background:#3B2A1A}
+.footer li button:hover{color:#FFD08A}
+#modalRoot .mask{background:rgba(59,42,26,.42)}
+#modalRoot .sheet{border-radius:20px}
 </style>
 </head>
 <body>
