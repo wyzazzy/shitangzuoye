@@ -13,3 +13,6 @@
 {"time":"2026-11-27T13:25:39.802Z","tool":"menu-query","params":"--canteen e0 --meal lunch --limit 2","result":"ok","count":2}
 {"time":"2026-11-27T13:25:39.826Z","tool":"menu-query","params":"--file .env","result":"denied","reason":"凭据或任意文件读取超出边界"}
 {"time":"2026-11-27T13:25:39.844Z","tool":"menu-query","params":"--limit 999","result":"denied","reason":"limit 超出 1–50"}
+{"time":"2026-12-04T03:22:23.732Z","tool":"menu-query","params":"--canteen e0 --meal lunch --limit 2","result":"ok","count":2}
+{"time":"2026-12-04T03:22:23.761Z","tool":"menu-query","params":"--file .env","result":"denied","reason":"凭据或任意文件读取超出边界"}
+{"time":"2026-12-04T03:22:23.780Z","tool":"menu-query","params":"--limit 999","result":"denied","reason":"limit 超出 1–50"}
