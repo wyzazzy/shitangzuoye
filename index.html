@@ -7,693 +7,539 @@
 <meta name="description" content="深圳技术大学 A-0 / E-0 / E-00 / C-00 湖景 / 竹韵 五大学生食堂的今日菜单、菜品评分、意见反馈与消费营养统计。">
 <style>
 /* =========================================================
-   ① CSS 设计系统：变量
+   深技大食堂 · 视觉系统 v2
+   暖纸质底 + 焦糖橙 + 深咖色主视觉；统一栅格 / 字号 / 描边
    ========================================================= */
 :root{
-  --orange:#E2703A; --amber:#F0A03C; --green:#5C8A4A;
-  --bg:#FFFCF7; --card:#FFFFFF; --cream:#FFF1D6;
-  --t1:#3B2A1A; --t2:#7A6552; --t3:#A89684;
-  --ok:#5C8A4A; --danger:#C94F3D; --warn:#B26A2E; --info:#B26A2E;
-  --accent:#E2703A; --line:#F0E3C9;
-  --r-lg:20px; --r:16px; --r-sm:12px; --r-xs:8px;
-  --sh-xs:0 1px 2px rgba(180,120,50,.05);
-  --sh-sm:0 2px 8px rgba(180,120,50,.07);
-  --sh:0 10px 28px rgba(180,120,50,.10);
-  --sh-lg:0 20px 48px rgba(180,120,50,.14);
+  --orange:#C0552A; --amber:#A9761F; --green:#446B52;
+  --bg:#FAF6EE; --card:#FFFFFF; --cream:#F3EBDD;
+  --t1:#221A13; --t2:#61544A; --t3:#91847A;
+  --ok:#446B52; --danger:#AE3B32; --warn:#A9761F; --info:#2D5566;
+  --accent:#C0552A; --line:#E7DCCA; --line-2:#D6C9B4;
+  --r-lg:18px; --r:14px; --r-sm:10px; --r-xs:8px;
+  --sh-xs:0 1px 2px rgba(34,26,19,.04);
+  --sh-sm:0 2px 8px rgba(34,26,19,.05);
+  --sh:0 12px 28px rgba(34,26,19,.08);
+  --sh-lg:0 24px 60px rgba(34,26,19,.14);
   --ease:cubic-bezier(.22,.86,.36,1);
-  --t:.22s var(--ease);
-  --grad:#E2703A;
-  --grad-soft:#FFF6E3;
-  --nav-h:70px;
+  --t:.2s var(--ease);
+  --grad:#C0552A;
+  --grad-soft:#FAEEE4;
+  --nav-h:64px;
+  --ink-panel:#241B13;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
 body{
   margin:0; background:var(--bg); color:var(--t1);
-  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-family:"PingFang SC","HarmonyOS Sans SC","MiSans","Source Han Sans SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
   font-size:15px; line-height:1.65; -webkit-font-smoothing:antialiased;
 }
-h1,h2,h3,h4{margin:0; line-height:1.28}
+h1,h2,h3,h4{margin:0; line-height:1.3; font-weight:700; letter-spacing:-.01em}
 p{margin:0}
 button{font-family:inherit}
 a{color:inherit; text-decoration:none}
-::selection{background:rgba(14,165,233,.22)}
+::selection{background:rgba(192,85,42,.16)}
 ::-webkit-scrollbar{width:10px;height:10px}
-::-webkit-scrollbar-thumb{background:rgba(14,165,233,.26); border-radius:99px; border:3px solid transparent; background-clip:padding-box}
-::-webkit-scrollbar-thumb:hover{background:rgba(14,165,233,.45); background-clip:padding-box}
+::-webkit-scrollbar-thumb{background:var(--line-2); border-radius:99px; border:3px solid transparent; background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:#C3B39C; background-clip:padding-box}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
 
 /* 动效 */
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.965)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-@keyframes shimmer{0%{background-position:0% 50%}100%{background-position:220% 50%}}
-@keyframes glowPulse{0%,100%{box-shadow:0 0 0 0 rgba(14,165,233,.34)}50%{box-shadow:0 0 0 12px rgba(14,165,233,0)}}
 @keyframes barGrow{from{height:0}}
 @keyframes countUp{from{opacity:.2; transform:translateY(6px)}to{opacity:1; transform:none}}
-.anim{animation:rise .4s var(--ease) both}
+.anim{animation:rise .38s var(--ease) both}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
 
 /* =========================================================
-   ② 基础组件
+   基础组件
    ========================================================= */
-.wrap{max-width:1240px; margin:0 auto; padding:0 22px}
+.wrap{max-width:1180px; margin:0 auto; padding:0 24px}
 .btn{
   display:inline-flex; align-items:center; justify-content:center; gap:7px;
-  border:none; cursor:pointer; font-size:14px; font-weight:600;
-  padding:10px 18px; border-radius:99px; background:var(--cream); color:var(--t1);
-  transition:transform var(--t), box-shadow var(--t), background var(--t), color var(--t);
+  border:1px solid transparent; cursor:pointer; font-size:13.5px; font-weight:600;
+  padding:9px 16px; border-radius:10px; background:var(--cream); color:var(--t1);
+  transition:background var(--t), border-color var(--t), color var(--t), transform .12s var(--ease);
   white-space:nowrap;
 }
-.btn:hover{transform:translateY(-2px); box-shadow:var(--sh-sm)}
-.btn:active{transform:translateY(0) scale(.97)}
-.btn.primary{background:var(--grad); color:#fff; box-shadow:0 6px 18px rgba(14,165,233,.30)}
-.btn.primary:hover{box-shadow:0 12px 26px rgba(14,165,233,.40)}
-.btn.green{background:linear-gradient(135deg,#16A085,#1FAE91); color:#fff; box-shadow:0 6px 18px rgba(22,160,133,.28)}
-.btn.ghost{background:rgba(255,255,255,.9); border:1.5px solid rgba(14,165,233,.24)}
-.btn.ghost:hover{border-color:var(--orange)}
-.btn.danger{background:linear-gradient(135deg,#E5484D,#FF6B6F); color:#fff; box-shadow:0 6px 18px rgba(229,72,77,.28)}
-.btn.sm{padding:6px 13px; font-size:13px; border-radius:99px}
+.btn:hover{background:#EDE3D3}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent); color:#fff; border-color:var(--accent)}
+.btn.primary:hover{background:#A64720; border-color:#A64720}
+.btn.green{background:var(--green); color:#fff; border-color:var(--green)}
+.btn.green:hover{background:#365A43; border-color:#365A43}
+.btn.danger{background:var(--danger); color:#fff; border-color:var(--danger)}
+.btn.danger:hover{background:#942F27; border-color:#942F27}
+.btn.ghost{background:#fff; border-color:var(--line); color:var(--t1)}
+.btn.ghost:hover{border-color:var(--line-2); background:#FFFDF9}
+.btn.light{background:#fff; border-color:#fff; color:var(--t1)}
+.btn.light:hover{background:#FDF7EF}
+.btn.glass{background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.34); color:rgba(255,255,255,.92)}
+.btn.glass:hover{background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.42)}
+.btn.soft-danger{background:#FCF3F0; border-color:#E8C8C0; color:var(--danger)}
+.btn.soft-danger:hover{background:#F8EAE5; border-color:#D9AFA4}
+.btn.soft-green{background:#F2F6F2; border-color:#CAD9CD; color:var(--green)}
+.btn.soft-green:hover{background:#E9F1EA; border-color:#B3C9B8}
+.btn.sm{padding:6px 12px; font-size:12.5px; border-radius:8px}
 .btn.block{width:100%}
 .btn[disabled]{opacity:.45; pointer-events:none}
 
-.card{
-  background:var(--card); border-radius:var(--r); padding:20px;
-  box-shadow:var(--sh-sm); border:1px solid rgba(14,165,233,.07);
-  transition:transform var(--t), box-shadow var(--t);
-}
-.card:hover{transform:translateY(-4px); box-shadow:var(--sh)}
-.card.flat:hover{transform:none; box-shadow:var(--sh-sm)}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:22px; box-shadow:var(--sh-xs)}
+.card.flat{box-shadow:none}
+.podium{display:flex; flex-direction:column}
 
 .tag{
   display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:600;
-  padding:3px 9px; border-radius:99px; background:var(--cream); color:var(--orange);
-  border:1px solid rgba(14,165,233,.16); white-space:nowrap;
+  padding:3px 8px; border-radius:6px; background:var(--cream); color:var(--t2);
+  border:1px solid transparent; white-space:nowrap;
 }
-.tag.green{background:rgba(22,160,133,.10); color:var(--green); border-color:rgba(22,160,133,.22)}
-.tag.red{background:rgba(229,72,77,.10); color:var(--danger); border-color:rgba(229,72,77,.22)}
-.tag.blue{background:rgba(37,99,235,.09); color:var(--info); border-color:rgba(37,99,235,.20)}
-.tag.amber{background:rgba(20,184,166,.13); color:#0E7490; border-color:rgba(20,184,166,.26)}
-.tag.gray{background:#F3F4F6; color:var(--t2); border-color:#E5E7EB}
+.tag.amber{background:#FAF0DC; color:#8F6414}
+.tag.green{background:#EBF1EA; color:#3A6047}
+.tag.red{background:#F9E9E6; color:#9E332B}
+.tag.blue{background:#EAF0F3; color:#2D5566}
+.tag.gray{background:#F4EEE3; color:var(--t3)}
 
 .grid{display:grid; gap:18px}
 .g3{grid-template-columns:repeat(3,1fr)}
 .g2{grid-template-columns:repeat(2,1fr)}
 .g4{grid-template-columns:repeat(4,1fr)}
-.section-title{display:flex; align-items:flex-end; justify-content:space-between; gap:14px; margin:34px 0 16px; flex-wrap:wrap}
-.section-title h2{font-size:22px; font-weight:700; letter-spacing:-.3px}
-.section-title .sub{color:var(--t2); font-size:13px; margin-top:3px}
-.eyebrow{
-  display:inline-block; font-size:12px; font-weight:700; letter-spacing:2px;
-  color:var(--orange); background:rgba(14,165,233,.09); padding:4px 11px; border-radius:99px; margin-bottom:9px;
-}
+.section-title{display:flex; align-items:flex-end; justify-content:space-between; gap:14px; margin:38px 0 16px; flex-wrap:wrap}
+.section-title h2{font-size:20px; font-weight:800; letter-spacing:-.02em; position:relative; padding-left:13px}
+.section-title h2::before{content:''; position:absolute; left:0; top:.5em; bottom:.25em; width:3px; border-radius:2px; background:var(--accent)}
+.section-title .sub{color:var(--t2); font-size:12.5px; margin-top:4px}
+.eyebrow{display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:.18em; color:var(--accent); margin-bottom:8px}
 .muted{color:var(--t2)}
 .tiny{font-size:12.5px}
 .center{text-align:center}
-.sep{height:1px; background:rgba(14,165,233,.11); margin:20px 0}
-
-.stars{display:inline-flex; gap:2px; font-size:14px; line-height:1; color:#E5E7EB}
-.stars i{font-style:normal; background:linear-gradient(135deg,#14B8A6,#0EA5E9); -webkit-background-clip:text; background-clip:text; color:transparent}
-.stars i.off{color:#E5E7EB; background:none; -webkit-text-fill-color:#E5E7EB}
-.score{font-weight:800; color:var(--orange)}
+.sep{height:1px; background:var(--line); margin:20px 0}
+.spacer{flex:1}
 .num{font-variant-numeric:tabular-nums}
+.page-head{margin:36px 0 20px}
+.page-head h1{font-size:clamp(24px,2.7vw,30px); font-weight:800; letter-spacing:-.03em}
+.page-head p{color:var(--t2); font-size:13.5px; margin-top:8px; max-width:760px}
 
-/* 封面（纯 CSS，无外链） */
+.stars{display:inline-flex; gap:1px; font-size:14px; line-height:1; color:#E4D8C6}
+.stars i{font-style:normal; color:var(--accent); background:none; -webkit-text-fill-color:currentColor}
+.stars i.off{color:#E4D8C6}
+.score{font-weight:800; color:var(--accent)}
+
+/* 封面块：浅色底 + 品类字形 */
 .cover{
   position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center;
-  color:#fff; font-weight:800; letter-spacing:2px; text-shadow:0 3px 12px rgba(0,0,0,.22);
+  background:var(--cream);
+  background:color-mix(in srgb, var(--tint,#C0552A) 13%, #FFFDF8);
+  color:#fff; font-weight:800; font-size:38px;
+}
+.cover::before{
+  content:''; position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.6) 1px, transparent 1px); background-size:15px 15px;
 }
 .cover::after{
-  content:''; position:absolute; inset:0;
-  background:radial-gradient(120px 90px at 26% 22%, rgba(255,255,255,.42), transparent 70%);
+  content:''; position:absolute; height:64%; aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(circle at 34% 30%, #fff, rgba(255,255,255,.72) 58%, rgba(255,255,255,.34));
+  box-shadow:0 6px 18px rgba(34,26,19,.06), inset 0 0 0 1px rgba(255,255,255,.75);
 }
+.cover .glyph{position:relative; z-index:1; font-size:1em; line-height:1; color:var(--tint,var(--accent)); filter:saturate(1.05)}
+.cover-xs::after{display:none}
+.cover-xs::before{display:none}
 .cover span{position:relative; z-index:1}
 
 /* =========================================================
-   ③ 顶部导航（磨砂玻璃）
+   顶部导航
    ========================================================= */
 .topbar{
   position:sticky; top:0; z-index:60;
-  background:rgba(240,249,255,.80); backdrop-filter:blur(20px) saturate(180%);
-  -webkit-backdrop-filter:blur(20px) saturate(180%);
-  border-bottom:1px solid rgba(14,165,233,.13);
+  background:rgba(250,246,238,.88); backdrop-filter:blur(16px) saturate(140%);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  border-bottom:1px solid var(--line);
   transition:box-shadow var(--t), background var(--t);
 }
-.topbar.scrolled{box-shadow:0 8px 26px rgba(14,165,233,.14); background:rgba(240,249,255,.93)}
-.topbar-in{height:var(--nav-h); display:flex; align-items:center; gap:18px}
-.brand{display:flex; align-items:center; gap:11px; flex-shrink:0}
-.brand .logo{
-  width:42px; height:42px; border-radius:13px; background:var(--grad); color:#fff;
-  display:grid; place-items:center; font-size:20px; font-weight:800;
-  box-shadow:0 6px 16px rgba(14,165,233,.34); animation:glowPulse 3.4s var(--ease) infinite;
-}
-.brand b{font-size:17px; font-weight:800; letter-spacing:-.3px; display:block}
-.brand small{display:block; font-size:11px; color:var(--t3); letter-spacing:.6px; margin-top:-2px}
-.navs{display:flex; gap:4px; margin-left:14px; overflow-x:auto; scrollbar-width:none}
+.topbar.scrolled{background:rgba(250,246,238,.96); box-shadow:0 1px 0 var(--line), 0 8px 24px rgba(34,26,19,.05)}
+.topbar-in{height:var(--nav-h); display:flex; align-items:center; gap:16px}
+.brand{display:flex; align-items:center; gap:10px; flex-shrink:0}
+.brand .logo{width:36px; height:36px; border-radius:11px; background:var(--ink-panel); color:#FFD9C2; display:grid; place-items:center; font-size:19px}
+.brand b{font-size:15.5px; font-weight:800; letter-spacing:-.01em; display:block}
+.brand small{display:block; font-size:9.5px; color:var(--t3); letter-spacing:.16em; text-transform:uppercase; margin-top:-1px}
+.navs{display:flex; gap:2px; margin-left:6px; overflow-x:auto; scrollbar-width:none}
 .navs::-webkit-scrollbar{display:none}
-.navs button{
-  border:none; background:transparent; cursor:pointer; padding:8px 14px; border-radius:99px;
-  font-size:14px; font-weight:600; color:var(--t2); transition:all var(--t); white-space:nowrap;
-}
-.navs button:hover{background:rgba(14,165,233,.09); color:var(--orange)}
-.navs button.on{background:var(--grad); color:#fff; box-shadow:0 5px 15px rgba(14,165,233,.30)}
-.spacer{flex:1}
-.searchbar{
-  display:flex; align-items:center; gap:8px; background:#fff; border:1.5px solid rgba(14,165,233,.16);
-  border-radius:99px; padding:7px 15px; min-width:190px; transition:all var(--t);
-}
-.searchbar:focus-within{border-color:var(--orange); box-shadow:0 0 0 4px rgba(14,165,233,.12)}
-.searchbar input{border:none; outline:none; background:transparent; font-size:14px; width:120px; font-family:inherit}
-.me{display:flex; align-items:center; gap:9px; cursor:pointer; padding:5px 13px 5px 5px; border-radius:99px;
-   border:1.5px solid rgba(14,165,233,.18); background:#fff; transition:all var(--t)}
-.me:hover{box-shadow:var(--sh-sm); border-color:var(--orange)}
-.me .ava{
-  width:34px; height:34px; border-radius:50%; background:var(--grad); color:#fff; display:grid; place-items:center;
-  font-weight:800; font-size:14px;
-}
-.me .who{line-height:1.25}
-.me .who b{display:block; font-size:13.5px}
-.me .who small{font-size:11px; color:var(--t3)}
+.navs button{border:none; background:transparent; cursor:pointer; padding:7px 13px; border-radius:8px; font-size:13.5px; font-weight:600; color:var(--t2); transition:all var(--t); white-space:nowrap}
+.navs button:hover{background:var(--cream); color:var(--t1)}
+.navs button.on{background:var(--ink-panel); color:#fff}
+.searchbar{display:flex; align-items:center; gap:7px; background:#fff; border:1px solid var(--line); border-radius:9px; padding:0 12px; height:38px; min-width:196px; transition:border-color var(--t), box-shadow var(--t)}
+.searchbar:focus-within{border-color:var(--accent); box-shadow:0 0 0 3px rgba(192,85,42,.12)}
+.searchbar span{font-size:13px; opacity:.5; line-height:1}
+.searchbar input{border:none; outline:none; background:transparent; font-size:13.5px; width:132px; font-family:inherit; color:var(--t1)}
+.searchbar input::placeholder{color:var(--t3)}
+.me{display:flex; align-items:center; gap:8px; cursor:pointer; padding:4px 11px 4px 4px; border-radius:10px; border:1px solid var(--line); background:#fff; transition:border-color var(--t), background var(--t)}
+.me:hover{border-color:var(--line-2); background:#FFFDF9}
+.me .ava{width:32px; height:32px; border-radius:8px; background:var(--accent); color:#fff; display:grid; place-items:center; font-weight:800; font-size:13.5px}
+.me .who{line-height:1.2}
+.me .who b{display:block; font-size:13px; font-weight:700}
+.me .who small{font-size:10.5px; color:var(--t3)}
+
+/* 移动端底部标签栏（默认隐藏） */
+.tabbar{display:none}
 
 /* =========================================================
-   ④ 登录门
+   登录门
    ========================================================= */
 .gate{
-  position:fixed; inset:0; z-index:200; display:grid; place-items:center; padding:24px;
+  position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center;
+  padding:24px; overflow-y:auto;
   background:
-    radial-gradient(1100px 600px at 10% 0%, rgba(20,184,166,.28), transparent 60%),
-    radial-gradient(900px 560px at 92% 12%, rgba(22,160,133,.22), transparent 62%),
-    linear-gradient(160deg,#F0F9FF,#E0F2FE);
-  animation:fadeIn .4s var(--ease);
+    radial-gradient(1000px 620px at 10% -12%, rgba(192,85,42,.14), transparent 60%),
+    radial-gradient(760px 520px at 100% 108%, rgba(68,107,82,.12), transparent 62%),
+    var(--bg);
+  animation:fadeIn .35s var(--ease);
 }
 .gate-box{
-  width:min(940px,100%); background:rgba(255,255,255,.86); backdrop-filter:blur(22px);
-  border:1px solid rgba(255,255,255,.7); border-radius:32px; box-shadow:var(--sh-lg);
-  padding:40px; animation:pop .5s var(--ease) both;
+  width:min(920px,100%); display:grid; grid-template-columns:.95fr 1.05fr;
+  background:#fff; border:1px solid var(--line); border-radius:22px;
+  box-shadow:0 32px 80px rgba(34,26,19,.16); overflow:hidden; animation:pop .5s var(--ease) both;
 }
-.gate-head{text-align:center; margin-bottom:26px}
-.gate-head .logo{
-  width:64px; height:64px; border-radius:20px; background:var(--grad); color:#fff; margin:0 auto 14px;
-  display:grid; place-items:center; font-size:30px; font-weight:800; box-shadow:0 12px 30px rgba(14,165,233,.36);
-  animation:floatY 3.6s var(--ease) infinite;
-}
-.gate-head h1{font-size:30px; font-weight:800; letter-spacing:-.6px}
-.gate-head p{color:var(--t2); margin-top:7px; font-size:14px}
-.role-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:22px 0}
-.role-card{
-  text-align:left; cursor:pointer; padding:20px; border-radius:var(--r); border:2px solid transparent;
-  background:var(--grad-soft); transition:all var(--t); font-family:inherit; color:inherit;
-}
-.role-card:hover{transform:translateY(-4px); box-shadow:var(--sh)}
-.role-card.on{border-color:var(--orange); background:#fff; box-shadow:var(--sh)}
-.role-card .ic{font-size:26px}
-.role-card b{display:block; font-size:16px; margin:6px 0 4px}
-.role-card small{color:var(--t2); font-size:12.5px; line-height:1.6; display:block}
+.gate-side{position:relative; overflow:hidden; background:var(--ink-panel); color:#fff; padding:44px 38px; display:flex; flex-direction:column}
+.gate-side::after{content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(420px 300px at 88% 6%, rgba(192,85,42,.42), transparent 70%)}
+.gate-side .logo{position:relative; z-index:1; width:52px; height:52px; border-radius:14px; background:#fff; color:var(--ink-panel); display:grid; place-items:center; font-size:26px; margin-bottom:20px}
+.gate-side h1{position:relative; z-index:1; font-size:26px; font-weight:800; letter-spacing:-.03em}
+.gate-side p{position:relative; z-index:1; color:rgba(255,255,255,.6); font-size:13px; line-height:1.8; margin-top:10px}
+.gate-points{position:relative; z-index:1; list-style:none; padding:0; margin:26px 0 0; display:flex; flex-direction:column; gap:11px}
+.gate-points li{font-size:12.5px; color:rgba(255,255,255,.78); display:flex; gap:9px; align-items:flex-start}
+.gate-points li::before{content:''; width:4px; height:4px; border-radius:50%; background:#E9AE8A; margin-top:8px; flex-shrink:0}
+.gate-tip{position:relative; z-index:1; margin-top:auto; padding-top:22px; border-top:1px solid rgba(255,255,255,.12); font-size:11.5px; color:rgba(255,255,255,.45); line-height:1.75}
+.gate-main{padding:44px 40px; display:flex; flex-direction:column}
+.gate-main h2{font-size:18px; font-weight:800}
+.gate-main .hint{font-size:12.5px; color:var(--t3); margin-top:5px}
+.role-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:22px 0 20px}
+.role-card{text-align:left; cursor:pointer; padding:16px; border-radius:12px; border:1px solid var(--line); background:#FFFDFA; transition:all var(--t); font-family:inherit; color:inherit}
+.role-card:hover{border-color:var(--line-2)}
+.role-card.on{border-color:var(--accent); background:#FFF8F2; box-shadow:0 0 0 1px var(--accent) inset}
+.role-card .ic{font-size:20px; line-height:1}
+.role-card b{display:block; font-size:14.5px; margin:7px 0 4px}
+.role-card small{display:block; font-size:11.5px; line-height:1.65; color:var(--t2)}
 .field{margin-bottom:14px}
-.field label{display:block; font-size:13px; font-weight:600; margin-bottom:6px; color:var(--t2)}
+.field label{display:block; font-size:12px; font-weight:600; margin-bottom:6px; color:var(--t2)}
 .field input{
-  width:100%; padding:12px 15px; border:1.5px solid rgba(14,165,233,.18); border-radius:var(--r-sm);
-  font-size:15px; font-family:inherit; outline:none; background:#fff; transition:all var(--t);
+  width:100%; padding:11px 13px; border:1px solid var(--line); border-radius:9px;
+  font-size:14px; font-family:inherit; outline:none; background:#fff; color:var(--t1);
+  transition:border-color var(--t), box-shadow var(--t);
 }
-.field input:focus{border-color:var(--orange); box-shadow:0 0 0 4px rgba(14,165,233,.12)}
-.gate-tip{
-  margin-top:18px; text-align:center; font-size:12px; color:var(--t3); line-height:1.7;
-  border-top:1px dashed rgba(14,165,233,.2); padding-top:14px;
+.field input::placeholder, .inp::placeholder, textarea.ta::placeholder{color:#B4A79A}
+.field input:focus, .inp:focus, textarea.ta:focus, select.sel:focus{
+  border-color:var(--accent); box-shadow:0 0 0 3px rgba(192,85,42,.12);
 }
+.inp{
+  padding:10px 13px; border:1px solid var(--line); border-radius:9px;
+  font-size:13.5px; font-family:inherit; outline:none; background:#fff; color:var(--t1);
+  transition:border-color var(--t), box-shadow var(--t);
+}
+select.sel{
+  border:1px solid var(--line); background:#fff; border-radius:9px; padding:8px 30px 8px 12px;
+  font-size:13px; font-weight:600; color:var(--t1); outline:none; cursor:pointer; font-family:inherit;
+  appearance:none; -webkit-appearance:none; transition:border-color var(--t), box-shadow var(--t);
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2391847A' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 11px center;
+}
+textarea.ta{
+  width:100%; min-height:92px; padding:11px 13px; border:1px solid var(--line); border-radius:9px;
+  font-family:inherit; font-size:13.5px; outline:none; resize:vertical; background:#fff; color:var(--t1);
+  transition:border-color var(--t), box-shadow var(--t);
+}
+.gate-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:14px; flex-wrap:wrap}
 
 /* =========================================================
-   ⑤ Hero 推荐横幅
+   Hero 今日推荐
    ========================================================= */
 .hero{
-  position:relative; overflow:hidden; border-radius:var(--r-lg); padding:34px 38px; margin:26px 0 8px;
-  background:linear-gradient(120deg,#0EA5E9 0%,#38BDF8 42%,#14B8A6 100%);
-  color:#fff; box-shadow:var(--sh-lg); display:flex; align-items:center; gap:34px; flex-wrap:wrap;
+  position:relative; overflow:hidden; border-radius:var(--r-lg); padding:38px 40px; margin:26px 0 6px;
+  background:var(--ink-panel); color:#fff; display:grid; grid-template-columns:1.25fr .85fr; gap:36px; align-items:center;
+  box-shadow:0 24px 50px rgba(34,26,19,.16);
 }
 .hero::before{
-  content:''; position:absolute; width:420px; height:420px; right:-120px; top:-180px; border-radius:50%;
-  background:radial-gradient(circle, rgba(255,255,255,.28), transparent 68%); animation:floatY 7s var(--ease) infinite;
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(560px 360px at 92% -14%, rgba(192,85,42,.38), transparent 68%),
+    radial-gradient(400px 300px at 4% 108%, rgba(68,107,82,.22), transparent 70%);
 }
 .hero::after{
-  content:''; position:absolute; width:300px; height:300px; left:-90px; bottom:-190px; border-radius:50%;
-  background:radial-gradient(circle, rgba(22,160,133,.26), transparent 68%);
+  content:''; position:absolute; inset:0; pointer-events:none; opacity:.55;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px); background-size:18px 18px;
 }
-.hero-txt{position:relative; z-index:1; flex:1; min-width:270px}
-.hero-txt .kick{font-size:12.5px; font-weight:700; letter-spacing:2.5px; opacity:.9}
-.hero-txt h1{font-size:34px; font-weight:800; letter-spacing:-.8px; margin:8px 0 10px}
-.hero-txt p{opacity:.94; font-size:14.5px; max-width:520px}
-.hero-btns{display:flex; gap:10px; margin-top:20px; flex-wrap:wrap}
-.hero-btns .btn{background:rgba(255,255,255,.20); color:#fff; border:1.5px solid rgba(255,255,255,.45); backdrop-filter:blur(6px)}
-.hero-btns .btn.solid{background:#fff; color:var(--orange); border-color:#fff}
-.hero-btns .btn:hover{transform:translateY(-3px); background:rgba(255,255,255,.32)}
-.hero-btns .btn.solid:hover{background:#fff; box-shadow:0 12px 28px rgba(0,0,0,.18)}
-.hero-dish{position:relative; z-index:1; display:flex; align-items:center; gap:16px; background:rgba(255,255,255,.17);
-  border:1.5px solid rgba(255,255,255,.34); border-radius:var(--r); padding:14px 18px; backdrop-filter:blur(10px); min-width:290px}
-.hero-dish .cover{width:74px; height:74px; border-radius:16px; font-size:28px; background:rgba(255,255,255,.26)}
-.hero-dish .info b{font-size:17px; display:block; font-weight:700}
-.hero-dish .info small{opacity:.9; font-size:12.5px}
-.hero-dish .info .price{font-size:21px; font-weight:800; margin-top:5px; display:block}
-.hero-stats{display:flex; gap:26px; position:relative; z-index:1; margin-top:16px; flex-wrap:wrap}
-.hero-stats div b{font-size:22px; font-weight:800; display:block}
-.hero-stats div small{opacity:.88; font-size:12px}
+.hero-txt{position:relative; z-index:1}
+.hero-txt .kick{font-size:10.5px; font-weight:700; letter-spacing:.2em; color:#E9AE8A; text-transform:uppercase}
+.hero-txt h1{font-size:clamp(26px,3.1vw,34px); font-weight:800; letter-spacing:-.03em; margin:12px 0 10px; line-height:1.2}
+.hero-txt p{color:rgba(255,255,255,.66); font-size:13.5px; max-width:520px; line-height:1.75}
+.hero-btns{display:flex; gap:9px; margin-top:22px; flex-wrap:wrap}
+.hero-stats{display:flex; gap:26px; margin-top:30px; flex-wrap:wrap}
+.hero-stats div+div{padding-left:26px; border-left:1px solid rgba(255,255,255,.13)}
+.hero-stats div b{font-size:22px; font-weight:800; display:block; letter-spacing:-.02em; line-height:1.2}
+.hero-stats div small{font-size:11px; color:rgba(255,255,255,.62); letter-spacing:.02em}
+.hero-dish{position:relative; z-index:1; display:flex; gap:15px; align-items:flex-start; background:#FFFDF9; color:var(--t1); border-radius:14px; padding:18px; box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.hero-dish .cover{width:72px; height:72px; flex-shrink:0; border-radius:10px; font-size:30px}
+.hero-dish .info{flex:1; min-width:0}
+.hero-dish .info small{display:block; font-size:11px; color:var(--t3); letter-spacing:.02em}
+.hero-dish .info b{display:block; font-size:16.5px; font-weight:800; margin:3px 0 4px; letter-spacing:-.01em}
+.hero-dish .info .price{display:block; font-size:19px; font-weight:800; color:var(--accent); margin-top:6px; line-height:1.3}
 
 /* =========================================================
-   ⑥ 筛选工具条
+   筛选条
    ========================================================= */
 .toolbar{
   position:sticky; top:var(--nav-h); z-index:40; display:flex; gap:10px; align-items:center; flex-wrap:wrap;
-  background:rgba(255,255,255,.86); backdrop-filter:blur(16px); border:1px solid rgba(14,165,233,.11);
-  border-radius:var(--r); padding:13px 16px; margin:22px 0; box-shadow:var(--sh-xs);
+  background:rgba(255,255,255,.94); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:22px 0 16px;
+  box-shadow:0 1px 2px rgba(34,26,19,.03);
 }
 .chips{display:flex; gap:7px; flex-wrap:wrap; align-items:center}
-.chips .lb{font-size:12px; color:var(--t3); font-weight:600; margin-right:2px}
+.chips .lb{font-size:11.5px; color:var(--t3); font-weight:600; margin-right:3px}
 .chip{
-  border:1.5px solid rgba(14,165,233,.18); background:#fff; color:var(--t2); cursor:pointer;
-  padding:6px 14px; border-radius:99px; font-size:13px; font-weight:600; transition:all var(--t);
-}
-.chip:hover{border-color:var(--orange); color:var(--orange); transform:translateY(-1px)}
-.chip.on{background:var(--grad); color:#fff; border-color:transparent; box-shadow:0 4px 12px rgba(14,165,233,.28)}
-select.sel{
-  border:1.5px solid rgba(14,165,233,.18); background:#fff; border-radius:99px; padding:7px 14px;
-  font-size:13px; font-weight:600; color:var(--t1); outline:none; cursor:pointer; font-family:inherit;
+  border:1px solid var(--line); background:#fff; color:var(--t2); cursor:pointer;
+  padding:6px 13px; border-radius:99px; font-size:12.5px; font-weight:600; line-height:1.4;
   transition:all var(--t);
 }
-select.sel:focus{border-color:var(--orange); box-shadow:0 0 0 4px rgba(14,165,233,.12)}
+.chip:hover{border-color:var(--accent); color:var(--accent); background:#FFF9F4}
+.chip.on{background:var(--ink-panel); border-color:var(--ink-panel); color:#fff}
 
 /* =========================================================
-   ⑦ 菜品卡片
+   菜品卡片 / 食堂卡片
    ========================================================= */
 .dish{
-  background:var(--card); border-radius:var(--r); overflow:hidden; border:1px solid rgba(14,165,233,.07);
-  box-shadow:var(--sh-sm); cursor:pointer; transition:transform var(--t), box-shadow var(--t);
-  display:flex; flex-direction:column; animation:rise .42s var(--ease) both;
+  background:#fff; border:1px solid var(--line); border-radius:var(--r); overflow:hidden;
+  cursor:pointer; display:flex; flex-direction:column;
+  transition:border-color var(--t), box-shadow var(--t), transform .18s var(--ease);
+  animation:rise .4s var(--ease) both;
 }
-.dish:hover{transform:translateY(-6px); box-shadow:var(--sh-lg)}
-.dish .cover{height:132px; font-size:40px}
+.dish:hover{border-color:var(--line-2); box-shadow:0 14px 30px rgba(34,26,19,.08); transform:translateY(-3px)}
+.dish .cover{height:100px; font-size:40px}
 .dish .cover .badge{
-  position:absolute; top:11px; right:11px; z-index:2; font-size:11px; font-weight:700;
-  background:rgba(255,255,255,.94); color:var(--orange); padding:3px 9px; border-radius:99px;
-  letter-spacing:0; box-shadow:0 3px 10px rgba(0,0,0,.14);
+  position:absolute; top:10px; right:10px; z-index:2; font-size:10.5px; font-weight:700;
+  background:rgba(255,255,255,.94); color:var(--accent); padding:2px 8px; border-radius:6px;
+  letter-spacing:.02em; box-shadow:0 2px 6px rgba(34,26,19,.08);
 }
 .dish .cover .kcal{
-  position:absolute; left:11px; bottom:11px; z-index:2; font-size:11px; font-weight:600;
-  background:rgba(31,41,55,.55); color:#fff; padding:3px 9px; border-radius:99px; letter-spacing:0; backdrop-filter:blur(4px);
+  position:absolute; left:10px; bottom:10px; z-index:2; font-size:10.5px; font-weight:600;
+  background:rgba(34,26,19,.6); color:#fff; padding:2px 8px; border-radius:6px; backdrop-filter:blur(4px);
 }
 .dish .body{padding:14px 16px 16px; flex:1; display:flex; flex-direction:column}
-.dish h4{font-size:16px; font-weight:700; letter-spacing:-.2px}
-.dish .from{font-size:12px; color:var(--t3); margin-top:3px}
-.dish .tags{display:flex; gap:5px; flex-wrap:wrap; margin:9px 0}
-.dish .foot{display:flex; align-items:center; justify-content:space-between; margin-top:auto; padding-top:11px}
-.dish .price{font-size:19px; font-weight:800; color:var(--orange)}
-.dish .price small{font-size:12px; color:var(--t3); font-weight:500}
+.dish h4{font-size:16px; font-weight:800; letter-spacing:-.01em}
+.dish .from{font-size:11.5px; color:var(--t3); margin-top:3px}
+.dish .tags{display:flex; gap:5px; flex-wrap:wrap; margin:10px 0 2px; min-height:20px}
+.dish .foot{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; padding-top:12px}
+.dish .price{font-size:18px; font-weight:800; color:var(--accent); white-space:nowrap}
+.dish .price small{font-size:11px; color:var(--t3); font-weight:500}
 .dish .acts{display:flex; gap:7px; margin-top:11px}
 .dish .acts .btn{flex:1}
 
-/* 食堂导览卡 */
 .cant{
-  border-radius:var(--r); overflow:hidden; background:#fff; box-shadow:var(--sh-sm);
-  border:1px solid rgba(14,165,233,.07); cursor:pointer; transition:transform var(--t), box-shadow var(--t);
-  display:flex; flex-direction:column;
+  border-radius:var(--r); overflow:hidden; background:#fff; border:1px solid var(--line);
+  cursor:pointer; display:flex; flex-direction:column;
+  transition:border-color var(--t), box-shadow var(--t), transform .18s var(--ease);
 }
-.cant:hover{transform:translateY(-5px); box-shadow:var(--sh-lg)}
-.cant .top{padding:20px 20px 16px; color:#fff; position:relative; overflow:hidden}
-.cant .top::after{content:''; position:absolute; inset:0; background:radial-gradient(160px 120px at 82% 16%, rgba(255,255,255,.28), transparent 70%)}
-.cant .top .code{font-size:12px; font-weight:800; letter-spacing:3px; opacity:.85; position:relative; z-index:1}
-.cant .top h3{font-size:21px; font-weight:800; margin:5px 0 7px; position:relative; z-index:1; letter-spacing:-.3px}
-.cant .top .area{font-size:12.5px; opacity:.93; position:relative; z-index:1}
+.cant:hover{border-color:var(--line-2); box-shadow:0 14px 30px rgba(34,26,19,.07); transform:translateY(-3px)}
+.cant .top{
+  position:relative; padding:18px 20px 16px; border-bottom:1px solid var(--line);
+  background:var(--cream); background:color-mix(in srgb, var(--tint,#C0552A) 10%, #FFFCF7);
+}
+.cant .top .code{font-size:10.5px; font-weight:800; letter-spacing:.16em; color:var(--tint,var(--accent))}
+.cant .top h3{font-size:19px; font-weight:800; margin:6px 0 6px; letter-spacing:-.02em}
+.cant .top .area{font-size:11.5px; color:var(--t2)}
 .cant .txt{padding:16px 20px 18px; flex:1}
-.cant .txt p{font-size:13px; color:var(--t2); line-height:1.7}
-.cant .meta{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
-.cant .wins{font-size:12px; color:var(--t3); margin-top:12px; line-height:1.8}
+.cant .txt p{font-size:12.5px; color:var(--t2); line-height:1.8}
+.cant .meta{display:flex; gap:6px; flex-wrap:wrap}
+.cant .wins{font-size:11.5px; color:var(--t3); margin-top:10px; line-height:1.8}
 .cant .wins b{color:var(--t2); font-weight:600}
 
-/* 通用列表行 */
+/* 列表行 */
+.rows{display:flex; flex-direction:column; gap:10px}
 .row{
-  display:flex; align-items:center; gap:14px; padding:14px 18px; background:#fff;
-  border:1px solid rgba(14,165,233,.08); border-radius:var(--r-sm); transition:all var(--t);
+  display:flex; align-items:center; gap:13px; padding:13px 16px; background:#fff;
+  border:1px solid var(--line); border-radius:10px; transition:border-color var(--t), box-shadow var(--t);
 }
-.row:hover{box-shadow:var(--sh-sm); transform:translateX(3px)}
-.rows{display:flex; flex-direction:column; gap:11px}
+.row:hover{border-color:var(--line-2); box-shadow:0 4px 12px rgba(34,26,19,.04)}
+.rank-badge{width:32px; height:32px; border-radius:8px; background:var(--cream); display:grid; place-items:center; font-weight:800; color:var(--t2); font-size:12.5px; flex-shrink:0; font-variant-numeric:tabular-nums}
 .empty{
-  text-align:center; padding:56px 20px; color:var(--t3); background:#fff;
-  border:1.5px dashed rgba(14,165,233,.22); border-radius:var(--r);
+  text-align:center; padding:52px 20px; color:var(--t3); background:#fff;
+  border:1px dashed var(--line-2); border-radius:var(--r);
 }
-.empty .ic{font-size:42px; margin-bottom:10px; opacity:.55}
-.empty b{display:block; color:var(--t2); font-size:15px; margin-bottom:4px}
-.empty small{font-size:13px}
+.empty .ic{font-size:34px; margin-bottom:10px; opacity:.4}
+.empty b{display:block; color:var(--t1); font-size:14.5px; margin-bottom:4px}
+.empty small{font-size:12.5px}
 
-/* 统计卡 */
-.stat{
-  position:relative; overflow:hidden; background:#fff; border-radius:var(--r); padding:20px;
-  box-shadow:var(--sh-sm); border:1px solid rgba(14,165,233,.07); transition:transform var(--t), box-shadow var(--t);
-}
-.stat:hover{transform:translateY(-5px); box-shadow:var(--sh)}
-.stat::before{content:''; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--grad)}
-.stat.green::before{background:linear-gradient(180deg,#16A085,#4FD1B0)}
-.stat.blue::before{background:linear-gradient(180deg,#2563EB,#60A5FA)}
-.stat.amber::before{background:linear-gradient(180deg,#2DD4BF,#5EEAD4)}
-.stat .lb{font-size:12.5px; color:var(--t3); font-weight:600; display:flex; align-items:center; gap:5px}
-.stat .vl{font-size:30px; font-weight:800; letter-spacing:-1px; margin-top:6px; animation:countUp .5s var(--ease) both}
-.stat .vl small{font-size:14px; color:var(--t3); font-weight:600; margin-left:3px}
-.stat .ds{font-size:12px; color:var(--t2); margin-top:3px}
+/* =========================================================
+   统计卡 / 图表
+   ========================================================= */
+.stat{position:relative; overflow:hidden; background:#fff; border:1px solid var(--line); border-radius:var(--r); padding:18px 20px}
+.stat::before{content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--accent)}
+.stat.green::before{background:var(--green)}
+.stat.blue::before{background:var(--info)}
+.stat.amber::before{background:var(--amber)}
+.stat .lb{font-size:11.5px; color:var(--t3); font-weight:600}
+.stat .vl{font-size:28px; font-weight:800; letter-spacing:-.03em; margin-top:8px; line-height:1.1; animation:countUp .5s var(--ease) both}
+.stat .vl small{font-size:12.5px; color:var(--t3); font-weight:600; margin-left:3px}
+.stat .ds{font-size:11.5px; color:var(--t2); margin-top:5px}
 
-/* 进度条 / 柱图 / 环形 */
-.bar{height:8px; border-radius:99px; background:var(--cream); overflow:hidden}
-.bar>i{display:block; height:100%; border-radius:99px; background:var(--grad); transition:width .7s var(--ease)}
-.bar.green>i{background:linear-gradient(90deg,#16A085,#4FD1B0)}
-.bar.blue>i{background:linear-gradient(90deg,#2563EB,#60A5FA)}
-.bars{display:flex; align-items:flex-end; gap:14px; height:180px; padding:0 4px}
-.bars .col{flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; height:100%; justify-content:flex-end}
-.bars .col .b{
-  width:100%; max-width:52px; border-radius:10px 10px 4px 4px; background:var(--grad);
-  min-height:4px; animation:barGrow .6s var(--ease) both; transition:filter var(--t), transform var(--t); cursor:pointer;
-}
-.bars .col .b:hover{filter:brightness(1.08); transform:translateY(-3px)}
-.bars .col small{font-size:12px; color:var(--t3); white-space:nowrap}
-.bars .col .amt{font-size:12px; font-weight:700; color:var(--orange)}
-.ring{
-  width:180px; height:180px; border-radius:50%; position:relative; flex-shrink:0;
-  box-shadow:0 10px 28px rgba(14,165,233,.16);
-}
-.ring::after{
-  content:''; position:absolute; inset:26px; background:#fff; border-radius:50%;
-  box-shadow:inset 0 2px 10px rgba(0,0,0,.05);
-}
+.bar{height:5px; border-radius:99px; background:var(--cream); overflow:hidden}
+.bar>i{display:block; height:100%; border-radius:99px; background:var(--accent); transition:width .7s var(--ease)}
+.bar.green>i{background:var(--green)}
+.bar.blue>i{background:var(--info)}
+.bars{display:flex; align-items:flex-end; gap:14px; height:172px; padding:0 2px}
+.bars .col{flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:8px; height:100%; justify-content:flex-end}
+.bars .col .b{width:100%; max-width:36px; border-radius:6px 6px 2px 2px; background:var(--accent); min-height:4px; animation:barGrow .6s var(--ease) both}
+.bars .col small{font-size:11.5px; color:var(--t3); white-space:nowrap}
+.bars .col .amt{font-size:11px; font-weight:700; color:var(--accent); white-space:nowrap}
+.ring{width:172px; height:172px; border-radius:50%; position:relative; flex-shrink:0}
+.ring::after{content:''; position:absolute; inset:26px; background:#fff; border-radius:50%; box-shadow:inset 0 0 0 1px var(--line)}
 .ring .cap{position:absolute; inset:0; display:grid; place-items:center; z-index:2; text-align:center}
-.ring .cap b{font-size:24px; font-weight:800; display:block}
-.ring .cap small{font-size:12px; color:var(--t3)}
-.legend{display:flex; flex-direction:column; gap:11px}
-.legend .item{display:flex; align-items:center; gap:10px; font-size:13.5px}
-.legend .dot{width:11px; height:11px; border-radius:4px; flex-shrink:0}
-.legend .item b{margin-left:auto}
+.ring .cap b{font-size:22px; font-weight:800; display:block; letter-spacing:-.02em}
+.ring .cap small{font-size:11px; color:var(--t3)}
+.legend{display:flex; flex-direction:column; gap:10px}
+.legend .item{display:flex; align-items:center; gap:9px; font-size:13px}
+.legend .dot{width:9px; height:9px; border-radius:3px; flex-shrink:0}
+.legend .item b{margin-left:auto; font-variant-numeric:tabular-nums}
+
+/* 后台表格 */
+.tbl-wrap{overflow:auto; max-height:470px; border:1px solid var(--line); border-radius:10px}
+.tbl{width:100%; border-collapse:collapse; font-size:13px; min-width:680px}
+.tbl thead th{
+  position:sticky; top:0; z-index:1; background:#FFFCF6; text-align:left; white-space:nowrap;
+  color:var(--t3); font-size:11.5px; font-weight:600; letter-spacing:.04em;
+  padding:10px 12px; border-bottom:1px solid var(--line);
+}
+.tbl tbody td{padding:11px 12px; border-bottom:1px solid #F1E9DC; vertical-align:middle}
+.tbl tbody tr:last-child td{border-bottom:none}
+.tbl tbody tr:hover{background:#FFFBF4}
+.tbl tr.off td{opacity:.55}
+
+/* 时间线 */
+.timeline{position:relative; padding-left:18px}
+.timeline::before{content:''; position:absolute; left:4px; top:8px; bottom:6px; width:1px; background:var(--line-2)}
+.timeline .tl-item{position:relative; margin-bottom:16px}
+.timeline .tl-item:last-child{margin-bottom:0}
+.timeline .tl-item::before{content:''; position:absolute; left:-18px; top:5px; width:9px; height:9px; border-radius:50%; background:var(--accent)}
+.timeline .tl-item b{font-size:13.5px; font-weight:700}
+
+/* 反馈回复 */
+.reply{margin-top:12px; padding:12px 14px; border-left:3px solid var(--green); background:#F3F7F2; border-radius:0 8px 8px 0}
+.reply.no{border-left-color:var(--danger); background:#FAEFEC}
+.reply b{display:block; font-size:11.5px; font-weight:700; color:var(--green)}
+.reply.no b{color:var(--danger)}
+.reply p{font-size:13px; margin-top:4px; line-height:1.75}
 
 /* Toast */
-#toastRoot{position:fixed; left:50%; bottom:34px; transform:translateX(-50%); z-index:300; display:flex; flex-direction:column; gap:9px; align-items:center}
+#toastRoot{position:fixed; left:50%; bottom:32px; transform:translateX(-50%); z-index:300; display:flex; flex-direction:column; gap:8px; align-items:center; pointer-events:none}
 .toast{
-  background:rgba(31,41,55,.94); color:#fff; padding:11px 20px; border-radius:99px; font-size:14px; font-weight:500;
-  box-shadow:0 12px 32px rgba(0,0,0,.28); backdrop-filter:blur(10px); animation:pop .3s var(--ease) both;
+  background:var(--ink-panel); color:#fff; padding:10px 18px; border-radius:10px; font-size:13.5px; font-weight:500;
+  box-shadow:0 14px 34px rgba(34,26,19,.24); animation:pop .28s var(--ease) both;
   display:flex; align-items:center; gap:8px; max-width:90vw;
 }
-.toast.ok{background:linear-gradient(135deg,#16A085,#1FAE91)}
-.toast.err{background:linear-gradient(135deg,#E5484D,#FF6B6F)}
+.toast.ok{background:#2F5A44}
+.toast.err{background:#8E332C}
 
 /* Modal */
 #modalRoot{position:fixed; inset:0; z-index:250; display:none}
 #modalRoot.on{display:block}
-#modalRoot .mask{position:absolute; inset:0; background:rgba(31,41,55,.44); backdrop-filter:blur(5px); animation:fadeIn .22s var(--ease)}
+#modalRoot .mask{position:absolute; inset:0; background:rgba(34,26,19,.4); backdrop-filter:blur(4px); animation:fadeIn .2s var(--ease)}
 #modalRoot .sheet{
-  position:relative; z-index:1; width:min(560px,92vw); margin:8vh auto 0; background:#fff;
-  border-radius:var(--r-lg); box-shadow:var(--sh-lg); padding:28px; animation:pop .32s var(--ease) both; max-height:84vh; overflow:auto;
+  position:relative; z-index:1; width:min(560px,92vw); margin:9vh auto 0; background:#fff;
+  border-radius:16px; box-shadow:0 30px 70px rgba(34,26,19,.24); padding:26px;
+  animation:pop .3s var(--ease) both; max-height:82vh; overflow:auto;
 }
-#modalRoot .sheet h3{font-size:20px; font-weight:700; margin-bottom:8px}
-#modalRoot .sheet .msg{color:var(--t2); font-size:14px; line-height:1.75}
-#modalRoot .sheet .acts{display:flex; gap:10px; justify-content:flex-end; margin-top:22px; flex-wrap:wrap}
-textarea.ta{
-  width:100%; min-height:96px; padding:12px 14px; border:1.5px solid rgba(14,165,233,.18); border-radius:var(--r-sm);
-  font-family:inherit; font-size:14px; outline:none; resize:vertical; transition:all var(--t); background:#fff;
-}
-textarea.ta:focus{border-color:var(--orange); box-shadow:0 0 0 4px rgba(14,165,233,.12)}
-.pick{display:flex; gap:6px; justify-content:center; margin:6px 0 4px}
+#modalRoot .sheet h3{font-size:18.5px; font-weight:800; margin-bottom:8px}
+#modalRoot .sheet .msg{color:var(--t2); font-size:13.5px; line-height:1.75}
+#modalRoot .sheet .acts{display:flex; gap:9px; justify-content:flex-end; margin-top:22px; flex-wrap:wrap}
+.pick{display:flex; gap:4px; justify-content:center; margin:10px 0 4px}
 .pick button{
-  border:none; background:transparent; cursor:pointer; font-size:30px; color:#E5E7EB; padding:0 3px;
-  transition:transform .14s var(--ease), color var(--t); line-height:1;
+  border:none; background:transparent; cursor:pointer; font-size:26px; color:#E2D6C4; padding:0 4px;
+  transition:transform .12s var(--ease), color var(--t); line-height:1;
 }
-.pick button.on{color:var(--amber); transform:scale(1.16)}
-.pick button:hover{transform:scale(1.22)}
+.pick button.on{color:var(--accent); transform:scale(1.06)}
+.pick button:hover{transform:scale(1.12)}
 
 /* Footer */
-.footer{
-  margin-top:56px; background:linear-gradient(160deg,#1F2937,#111827); color:#fff; padding:40px 0 26px; position:relative; overflow:hidden;
-}
-.footer::before{content:''; position:absolute; width:500px; height:500px; right:-160px; top:-260px; border-radius:50%; background:radial-gradient(circle, rgba(14,165,233,.22), transparent 66%)}
-.footer .fg{display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:26px; position:relative; z-index:1}
-.footer h4{font-size:15px; font-weight:700; margin-bottom:12px}
-.footer p,.footer li{font-size:13px; color:rgba(255,255,255,.62); line-height:1.9}
+.footer{margin-top:64px; background:var(--ink-panel); color:#fff; padding:44px 0 26px; position:relative; overflow:hidden}
+.footer::before{content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(600px 400px at 88% -20%, rgba(192,85,42,.22), transparent 68%)}
+.footer .fg{display:grid; grid-template-columns:1.7fr 1fr 1fr 1fr; gap:28px; position:relative; z-index:1}
+.footer h4{font-size:13px; font-weight:700; letter-spacing:.04em; margin-bottom:12px}
+.footer p,.footer li{font-size:12.5px; color:rgba(255,255,255,.55); line-height:1.9}
 .footer ul{list-style:none; margin:0; padding:0}
-.footer li button{border:none; background:none; color:inherit; font-size:13px; cursor:pointer; padding:0; font-family:inherit; text-align:left}
-.footer li button:hover{color:var(--amber)}
-.footer .bot{border-top:1px solid rgba(255,255,255,.10); margin-top:26px; padding-top:18px; font-size:12px; color:rgba(255,255,255,.44); position:relative; z-index:1; line-height:1.9}
+.footer li button{border:none; background:none; color:inherit; font-size:12.5px; cursor:pointer; padding:0; font-family:inherit; text-align:left; transition:color var(--t)}
+.footer li button:hover{color:#F2C6A6}
+.footer .bot{border-top:1px solid rgba(255,255,255,.1); margin-top:28px; padding-top:18px; font-size:11.5px; color:rgba(255,255,255,.38); position:relative; z-index:1; line-height:1.9}
 
-/* 响应式 */
-@media(max-width:1100px){ .g4{grid-template-columns:repeat(2,1fr)} .footer .fg{grid-template-columns:1fr 1fr} }
-@media(max-width:900px){ .g3{grid-template-columns:repeat(2,1fr)} .role-grid{grid-template-columns:1fr} }
-@media(max-width:700px){
-  .g2,.g3,.g4{grid-template-columns:1fr}
-  .brand small{display:none} .searchbar{display:none}
-  .hero{padding:26px 22px} .hero-txt h1{font-size:26px}
-  .wrap{padding:0 15px} .toolbar{top:var(--nav-h)} .footer .fg{grid-template-columns:1fr}
-}
 /* =========================================================
-   改版：黑白灰 + 墨绿，去渐变与重阴影（只覆盖视觉，不动结构）
+   响应式
    ========================================================= */
-.wrap{max-width:1180px}
-.section-title h2{font-size:21px; letter-spacing:-.2px}
-.hero-txt h1{font-size:31px; letter-spacing:-.6px}
-.topbar{background:rgba(246,246,243,.88); border-bottom:1px solid var(--line); backdrop-filter:blur(16px) saturate(120%); -webkit-backdrop-filter:blur(16px) saturate(120%)}
-.topbar.scrolled{background:rgba(246,246,243,.95); box-shadow:0 1px 0 var(--line), 0 6px 18px rgba(22,22,22,.04)}
-.brand .logo{background:var(--t1); box-shadow:none; animation:none; border-radius:10px}
-.navs button{border-radius:8px}
-.navs button:hover{background:var(--cream); color:var(--t1)}
-.navs button.on{background:var(--t1); box-shadow:none; color:#fff}
-.searchbar{border:1px solid var(--line); border-radius:10px}
-.searchbar:focus-within{border-color:var(--accent); box-shadow:0 0 0 3px rgba(31,77,61,.10)}
-.me{border:1px solid var(--line); border-radius:10px}
-.me:hover{border-color:var(--accent); box-shadow:none}
-.me .ava{background:var(--accent)}
-.gate{background:#EFEFEA}
-.gate-box{background:#fff; border:1px solid var(--line); border-radius:20px; box-shadow:0 24px 60px rgba(22,22,22,.07); backdrop-filter:none; -webkit-backdrop-filter:none}
-.gate-head .logo{background:var(--accent); box-shadow:none; animation:none; border-radius:16px}
-.gate-tip{border-top:1px dashed var(--line)}
-.role-card{background:#fff; border:1px solid var(--line); border-radius:12px}
-.role-card:hover{transform:none; box-shadow:none; border-color:#D2D2C9}
-.role-card.on{border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; background:#fff}
-.field input, textarea.ta{border:1px solid var(--line); border-radius:8px}
-.field input:focus, textarea.ta:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(31,77,61,.10)}
-.hero{background:#16382D; color:#fff; box-shadow:none; border-radius:16px}
-.hero::before, .hero::after{display:none}
-.hero-btns .btn{background:transparent; color:#fff; border:1px solid rgba(255,255,255,.38); border-radius:8px; backdrop-filter:none; -webkit-backdrop-filter:none}
-.hero-btns .btn.solid{background:#fff; color:#16382D; border-color:#fff}
-.hero-btns .btn:hover{transform:none; background:rgba(255,255,255,.08)}
-.hero-btns .btn.solid:hover{background:#fff; box-shadow:none}
-.hero-dish{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.20); border-radius:12px; backdrop-filter:none; -webkit-backdrop-filter:none}
-.toolbar{background:rgba(255,255,255,.92); border:1px solid var(--line); border-radius:12px; box-shadow:none}
-.chip{border:1px solid var(--line); border-radius:8px}
-.chip:hover{transform:none; border-color:var(--accent); color:var(--accent)}
-.chip.on{background:var(--t1); border-color:var(--t1); box-shadow:none; color:#fff}
-select.sel{border:1px solid var(--line); border-radius:8px}
-select.sel:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(31,77,61,.10)}
-.btn{border-radius:8px}
-.btn:hover{transform:none; box-shadow:none}
-.btn.primary{background:var(--accent); box-shadow:none}
-.btn.primary:hover{box-shadow:none; background:#183F31}
-.btn.green{background:var(--green); box-shadow:none}
-.btn.danger{background:var(--danger); box-shadow:none}
-.btn.ghost{background:#fff; border:1px solid var(--line)}
-.btn.ghost:hover{border-color:var(--accent)}
-.card{border:1px solid var(--line); box-shadow:none; border-radius:12px}
-.card:hover{transform:none; box-shadow:none; border-color:#D2D2C9}
-.tag{border:1px solid var(--line); border-radius:6px; background:var(--cream); color:var(--t2)}
-.tag.green{background:#EDF2EE; border-color:#DCE6DF; color:var(--green)}
-.tag.red{background:#F6ECEB; border-color:#EBD9D7; color:var(--danger)}
-.tag.blue{background:#EDF1F3; border-color:#DCE4E8; color:var(--info)}
-.tag.amber{background:#F3F1E9; border-color:#E7E2D2; color:var(--warn)}
-.eyebrow{background:none; padding:0; color:var(--accent); letter-spacing:2px}
-.dish{border:1px solid var(--line); box-shadow:none; border-radius:12px}
-.dish:hover{transform:none; box-shadow:none; border-color:#D2D2C9}
-.dish .cover{height:120px}
-.dish .cover .badge{background:#fff; color:var(--accent); border:1px solid var(--line); box-shadow:none}
-.dish .cover .kcal{background:rgba(22,22,22,.74); backdrop-filter:none; -webkit-backdrop-filter:none}
-.dish .price{color:var(--accent)}
-.cant{border:1px solid var(--line); box-shadow:none; border-radius:12px}
-.cant:hover{transform:none; box-shadow:none; border-color:#D2D2C9}
-.cant .top{background:#16382D !important}
-.cant .top::after{display:none}
-.row{border:1px solid var(--line); border-radius:8px}
-.row:hover{transform:none; box-shadow:none; border-color:#D2D2C9}
-.empty{border:1px dashed #D6D6CD; border-radius:12px}
-.stat{border:1px solid var(--line); box-shadow:none; border-radius:12px}
-.stat:hover{transform:none; box-shadow:none}
-.stat::before{width:3px; background:var(--accent)}
-.stat.green::before{background:var(--green)}
-.stat.blue::before{background:var(--info)}
-.stat.amber::before{background:var(--warn)}
-.bar{border-radius:4px; background:var(--cream)}
-.bar>i{border-radius:4px; background:var(--accent)}
-.bar.green>i{background:var(--green)}
-.bar.blue>i{background:var(--info)}
-.bars .col .b{border-radius:4px 4px 2px 2px; background:var(--accent)}
-.bars .col .b:hover{filter:none; transform:none}
-.ring{box-shadow:none; filter:saturate(.45)}
-.legend .dot{filter:saturate(.35)}
-.stars i{background:none; color:#3E6B57; -webkit-text-fill-color:#3E6B57}
-.stars i.off{color:#DCDCD5; -webkit-text-fill-color:#DCDCD5}
-.toast{background:#1B1B1B; border-radius:10px; box-shadow:0 10px 28px rgba(22,22,22,.18); backdrop-filter:none; -webkit-backdrop-filter:none}
-.toast.ok{background:#1F4D3D}
-.toast.err{background:#8E332C}
-#modalRoot .mask{background:rgba(18,18,18,.36); backdrop-filter:blur(3px)}
-#modalRoot .sheet{border-radius:16px; box-shadow:0 30px 80px rgba(22,22,22,.16)}
-.pick button.on{color:var(--accent)}
-.footer{background:#151515}
-.footer::before{display:none}
-.footer li button:hover{color:#fff}
-.cover{background:#ECECE6 !important; color:#2A2A26 !important; text-shadow:none !important}
-.cover::after{display:none}
-input, select, textarea{border-color:var(--line) !important}
-::selection{background:rgba(31,77,61,.18)}
-::-webkit-scrollbar-thumb{background:#CFCFC7; border:3px solid transparent; background-clip:padding-box}
-::-webkit-scrollbar-thumb:hover{background:#B4B4AC; background-clip:padding-box}
-/* 清掉内联样式里残留的蓝色与青色，统一为灰线 / 墨绿 */
-[style*="rgba(14,165,233"]{border-color:var(--line) !important}
-[style*="background:rgba(14,165,233"]{background:var(--line) !important}
-[style*="box-shadow:0 0 0 3px rgba(14,165,233"]{box-shadow:none !important}
-[style*="#0E7490"]{color:var(--accent) !important}
-[style*="border:2px solid #0EA5E9"], [style*="border:2px solid #7DD3FC"], [style*="border:2px solid #5EEAD4"]{border-color:var(--line) !important}
-.sep{background:var(--line)}
-/* 减重：顶部横幅、菜品封面、食堂卡顶部改为浅色，字色转深 */
-.hero{background:#fff; color:var(--t1); border:1px solid var(--line); box-shadow:none}
-.hero-txt p{color:var(--t2); opacity:1}
-.hero-txt .kick{color:var(--accent); opacity:1}
-.hero-btns .btn{background:#fff; color:var(--t1); border:1px solid var(--line)}
-.hero-btns .btn.solid{background:var(--accent); color:#fff; border-color:var(--accent)}
-.hero-btns .btn:hover{background:#fff; border-color:var(--accent)}
-.hero-btns .btn.solid:hover{background:#183F31; border-color:#183F31}
-.hero-dish{background:#F7F7F2; border:1px solid var(--line)}
-.hero-dish .cover{background:#E9E9E2 !important; color:var(--accent) !important}
-.hero-dish .info small{color:var(--t2); opacity:1}
-.hero-dish .info .price{color:var(--accent)}
-.hero-stats div small{color:var(--t2); opacity:1}
-.cover{background:#F0F0EA !important; color:#26261F !important}
-.cant .top{background:#F4F4EF !important; color:var(--t1) !important; border-bottom:1px solid var(--line)}
-.cant .top .code{opacity:.5}
-.cant .top .area{opacity:.62}
-/* 菜品封面去掉大号首字，只留纯色块与角标 */
-.dish .cover span{display:none}
-.dish .cover{height:96px}
-/* 登录门：内容超出视口时可滚动，移动端压缩间距避免按钮被裁 */
-.gate{display:flex; flex-direction:column; align-items:center; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:24px 16px calc(24px + env(safe-area-inset-bottom))}
-.gate-box{margin:auto 0; flex-shrink:0}
-@media(max-width:700px){
-  .gate{display:block; padding:14px 12px calc(44px + env(safe-area-inset-bottom))}
-  .gate-box{margin:0 auto; padding:22px 16px; border-radius:16px; box-shadow:0 16px 40px rgba(22,22,22,.06)}
-  .gate-head{margin-bottom:16px}
-  .gate-head .logo{width:52px; height:52px; font-size:26px; border-radius:14px; margin-bottom:10px}
-  .gate-head h1{font-size:24px}
-  .gate-head p{font-size:12.5px; line-height:1.6; margin-top:5px}
-  .role-grid{gap:10px; margin:14px 0}
-  .role-card{padding:14px 15px}
-  .role-card .ic{font-size:21px}
-  .role-card b{font-size:15px; margin:4px 0 2px}
-  .role-card small{font-size:12px; line-height:1.55}
-  .field{margin-bottom:10px}
-  .field label{font-size:12.5px; margin-bottom:4px}
-  .field input{padding:10px 13px; font-size:14px}
-  .gate-tip{margin-top:14px; padding-top:10px; font-size:11.5px; line-height:1.6}
+@media(max-width:1080px){
+  .hero{grid-template-columns:1fr; gap:26px}
+  .hero-dish{max-width:430px}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .footer .fg{grid-template-columns:1fr 1fr}
 }
-/* ===== 暖黄外卖风主题：奶油底 + 焦糖橙 + 白卡片 ===== */
-body{background:#FFF8E8}
-.topbar{background:rgba(255,248,232,.92); border-bottom:1px solid #F3E6CC}
-.topbar.scrolled{background:rgba(255,248,232,.97); box-shadow:0 1px 0 #F3E6CC, 0 6px 18px rgba(226,112,58,.06)}
-.brand .logo{background:#E2703A; color:#fff}
-.navs button{color:#7A6552}
-.navs button:hover{background:#FFF1D6; color:#C85F2C}
-.navs button.on{background:#E2703A; color:#fff}
-.searchbar{background:#fff; border:1px solid #F0E3C9; border-radius:999px}
-.searchbar:focus-within{border-color:#E2703A; box-shadow:0 0 0 3px rgba(226,112,58,.12)}
-.me{background:#fff; border:1px solid #F0E3C9; border-radius:999px}
-.me:hover{border-color:#E2703A}
-.me .ava{background:#E2703A; color:#fff}
-.gate{background:#FFF3D6}
-.gate-box{background:#fff; border:1px solid #F3E6CC; border-radius:20px; box-shadow:0 24px 60px rgba(180,120,50,.10)}
-.gate-head .logo{background:#E2703A; color:#fff}
-.role-card{background:#FFFBF0; border:1px solid #F3E6CC; border-radius:14px}
-.role-card:hover{border-color:#E8C99A}
-.role-card.on{border-color:#E2703A; box-shadow:0 0 0 1px #E2703A inset; background:#fff}
-.field input, textarea.ta{background:#fff; border:1px solid #F0E3C9; border-radius:10px}
-.field input:focus, textarea.ta:focus{border-color:#E2703A; box-shadow:0 0 0 3px rgba(226,112,58,.12)}
-.hero{background:linear-gradient(120deg,#FFF0C9,#FFE1A6); color:#3B2A1A; border:1px solid #F5DFAE; box-shadow:none}
-.hero-txt h1{color:#3B2A1A}
-.hero-txt p{color:#7A6552}
-.hero-txt .kick{color:#C85F2C}
-.hero-btns .btn{background:#fff; color:#3B2A1A; border:1px solid #F0DDB4}
-.hero-btns .btn.solid{background:#E2703A; color:#fff; border-color:#E2703A}
-.hero-btns .btn.solid:hover{background:#C85F2C; border-color:#C85F2C}
-.hero-btns .btn:hover{border-color:#E2703A}
-.hero-dish{background:#fff; border:1px solid #F5DFAE}
-.hero-dish .cover{background:linear-gradient(135deg,#FFD79A,#FFC46B) !important; color:#8A4A1E !important}
-.hero-dish .info .price{color:#E2703A}
-.cover{background:linear-gradient(135deg,#FFE9BE,#FFD08A) !important; color:#A45B22 !important}
-.cant .top{background:linear-gradient(135deg,#FFE7B8,#FFD08A) !important; color:#3B2A1A !important; border-bottom:1px solid #F5DFAE}
-.cant .top h3{color:#3B2A1A}
-.cant .top .code{color:#8A4A1E; opacity:.75}
-.cant .top .area{color:#7A6552; opacity:1}
-.toolbar{background:rgba(255,255,255,.94); border:1px solid #F3E6CC}
-.chip{background:#fff; border:1px solid #F0E3C9; border-radius:999px}
-.chip:hover{border-color:#E2703A; color:#C85F2C}
-.chip.on{background:#E2703A; border-color:#E2703A; color:#fff}
-select.sel{background:#fff; border:1px solid #F0E3C9; border-radius:999px}
-select.sel:focus{border-color:#E2703A; box-shadow:0 0 0 3px rgba(226,112,58,.12)}
-.btn{border-radius:10px}
-.btn.primary{background:#E2703A; color:#fff}
-.btn.primary:hover{background:#C85F2C}
-.btn.green{background:#5C8A4A}
-.btn.danger{background:#C94F3D}
-.btn.ghost{background:#fff; border:1px solid #F0E3C9}
-.btn.ghost:hover{border-color:#E2703A}
-.card{background:#fff; border:1px solid #F3E6CC; border-radius:16px}
-.card:hover{border-color:#E8C99A}
-.tag{background:#FFF1D6; border:1px solid #F5DFAE; color:#C85F2C; border-radius:8px}
-.tag.green{background:#EDF3E6; border-color:#D9E6CB; color:#5C8A4A}
-.tag.red{background:#FBEDE8; border-color:#F2D6CB; color:#C94F3D}
-.tag.blue{background:#FFF3E0; border-color:#F5DFAE; color:#B26A2E}
-.tag.amber{background:#FFF1D6; border-color:#F5DFAE; color:#B26A2E}
-.eyebrow{color:#C85F2C; background:none}
-.dish{border:1px solid #F3E6CC; border-radius:16px}
-.dish:hover{border-color:#E8C99A}
-.dish .cover{background:linear-gradient(135deg,#FFE9BE,#FFD08A) !important}
-.dish .cover .badge{background:#fff; color:#C85F2C; border:1px solid #F5DFAE}
-.dish .cover .kcal{background:rgba(59,42,26,.72)}
-.dish .price{color:#E2703A}
-.cant{border:1px solid #F3E6CC; border-radius:16px}
-.cant:hover{border-color:#E8C99A}
-.row{background:#fff; border:1px solid #F3E6CC; border-radius:12px}
-.row:hover{border-color:#E8C99A}
-.empty{background:#FFFDF6; border:1px dashed #EBD9B6}
-.stat{background:#fff; border:1px solid #F3E6CC; border-radius:16px}
-.stat::before{background:#E2703A}
-.stat.green::before{background:#5C8A4A}
-.stat.blue::before{background:#B26A2E}
-.stat.amber::before{background:#F0A03C}
-.bar{background:#FFF1D6}
-.bar>i{background:#E2703A}
-.bar.green>i{background:#5C8A4A}
-.bar.blue>i{background:#B26A2E}
-.bars .col .b{background:#E2703A}
-.ring{filter:saturate(.85)}
-.stars i{background:none; color:#E2703A; -webkit-text-fill-color:#E2703A}
-.stars i.off{color:#E7DCC8; -webkit-text-fill-color:#E7DCC8}
-.pick button.on{color:#E2703A}
-.toast{background:#3B2A1A; color:#fff}
-.toast.ok{background:#5C8A4A}
-.toast.err{background:#C94F3D}
-.footer{background:#3B2A1A}
-.footer li button:hover{color:#FFD08A}
-#modalRoot .mask{background:rgba(59,42,26,.42)}
-#modalRoot .sheet{border-radius:20px}
-/* 底色再提亮：接近暖白，只保留橙色点缀 */
-body{background:#FFFCF7}
-.topbar{background:rgba(255,252,247,.94)}
-.topbar.scrolled{background:rgba(255,252,247,.98)}
-.gate{background:#FFFBF3}
-.hero{background:linear-gradient(120deg,#FFF9EC,#FFF2DA)}
-.cover{background:linear-gradient(135deg,#FFF4DF,#FFE8C2) !important}
-.hero-dish .cover{background:linear-gradient(135deg,#FFF4DF,#FFE8C2) !important}
-.cant .top{background:linear-gradient(135deg,#FFF4DF,#FFE8C2) !important}
-.dish .cover{background:linear-gradient(135deg,#FFF4DF,#FFE8C2) !important}
-.toolbar{background:rgba(255,255,255,.95)}
-.empty{background:#FFFCF7}
-/* 卡片统一：纯白底 + 浅灰边 */
-.card, .dish, .cant, .stat, .row, .role-card, .toolbar, .gate-box, .hero-dish, #modalRoot .sheet{background:#fff; border:1px solid #E9E9E4}
-.card:hover, .dish:hover, .cant:hover, .row:hover, .card.flat:hover{border-color:#D8D8D2}
-.role-card.on{border-color:#E2703A; box-shadow:0 0 0 1px #E2703A inset}
-.row{background:#fff}
+@media(max-width:900px){
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .gate-box{grid-template-columns:1fr}
+  .gate-side{padding:32px 28px}
+  .gate-main{padding:28px}
+}
+@media(max-width:760px){
+  body{padding-bottom:74px}
+  :root{--nav-h:56px}
+  .wrap{padding:0 16px}
+  .brand small{display:none}
+  .searchbar{display:none}
+  .navs{display:none}
+  .topbar-in{justify-content:space-between}
+  .tabbar{
+    display:flex; position:fixed; left:0; right:0; bottom:0; z-index:70;
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+    background:rgba(250,246,238,.97); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+    border-top:1px solid var(--line);
+  }
+  .tabbar button{flex:1; border:none; background:transparent; cursor:pointer; padding:8px 4px; border-radius:8px;
+    font-size:12.5px; font-weight:600; color:var(--t2); font-family:inherit; white-space:nowrap}
+  .tabbar button.on{background:var(--ink-panel); color:#fff}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .hero{padding:26px 20px; gap:22px}
+  .hero-txt h1{font-size:24px}
+  .hero-txt p{font-size:13px}
+  .hero-stats{gap:14px; margin-top:24px}
+  .hero-stats div+div{padding-left:14px}
+  .hero-stats div b{font-size:19px}
+  .hero-dish{max-width:none; padding:14px}
+  .page-head{margin:26px 0 16px}
+  .section-title{margin:28px 0 12px}
+  .section-title h2{font-size:18px}
+  .toolbar{top:var(--nav-h); padding:10px 12px; margin:16px 0 12px}
+  .dish .cover{height:96px}
+  .stat .vl{font-size:24px}
+  .ring{width:150px; height:150px}
+  .bars{height:150px; gap:10px}
+  .footer{margin-top:40px; padding:32px 0 24px}
+  .footer .fg{grid-template-columns:1fr 1fr; gap:20px}
+  #toastRoot{bottom:84px}
+  .gate{padding:0; display:block; overflow-y:auto}
+  .gate-box{grid-template-columns:1fr; border:none; border-radius:0; box-shadow:none; min-height:100%; width:100%}
+  .gate-side{padding:26px 22px 22px}
+  .gate-main{padding:22px}
+  .gate-side .logo{width:44px; height:44px; font-size:22px; margin-bottom:14px; border-radius:12px}
+  .gate-side h1{font-size:22px}
+  .gate-points{display:none}
+  .gate-tip{margin-top:18px; padding-top:14px}
+  .role-grid{gap:10px; margin:16px 0}
+  .role-card{padding:13px}
+  #modalRoot .sheet{margin:6vh auto 0; padding:22px}
+}
+@media(max-width:520px){
+  .hero-stats div+div{padding-left:0; border-left:none; width:calc(50% - 7px)}
+  .hero-stats div{min-width:45%}
+  .role-grid{grid-template-columns:1fr}
+  .footer .fg{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -701,37 +547,49 @@ body{background:#FFFCF7}
 <!-- 登录门 -->
 <div class="gate" id="gate">
   <div class="gate-box">
-    <div class="gate-head">
+    <aside class="gate-side">
       <div class="logo">🍜</div>
       <h1>深技大食堂</h1>
-      <p>深圳技术大学 · A-0 / E-0 / E-00 / C-00 湖景 / 竹韵 五大食堂一站式指南</p>
-    </div>
-    <div class="role-grid">
-      <button class="role-card on" data-act="pick-role" data-role="student">
-        <div class="ic">🎓</div>
-        <b>我是学生</b>
-        <small>浏览今日菜单、打卡就餐、给菜打分、向窗口提意见、查看自己的消费与营养统计</small>
-      </button>
-      <button class="role-card" data-act="pick-role" data-role="admin">
-        <div class="ic">🧑‍🍳</div>
-        <b>我是食堂管理员</b>
-        <small>受理并回复师生意见、维护各食堂菜品与价格、查看运营数据与全部处理记录</small>
-      </button>
-    </div>
-    <div class="grid g2">
-      <div class="field">
-        <label for="nick">昵称</label>
-        <input id="nick" placeholder="例如：小林同学" maxlength="12">
+      <p>深圳技术大学 A-0 / E-0 / E-00 / C-00 湖景 / 竹韵五大学生食堂一站式指南</p>
+      <ul class="gate-points">
+        <li>今日菜单：按当前餐次推荐，可按食堂与口味筛选</li>
+        <li>口碑排行：窗口平均分、代表菜与在售菜品一览</li>
+        <li>意见反馈：直达具体窗口，管理员在线受理回复</li>
+        <li>消费与营养：打卡流水、月度支出与营养素结构</li>
+      </ul>
+      <div class="gate-tip">🔒 本机演示，不做口令校验。所有数据只存在你自己的浏览器 localStorage 里，不上传任何服务器。</div>
+    </aside>
+
+    <div class="gate-main">
+      <h2>选择身份并进入</h2>
+      <div class="hint">学生侧浏览、打卡、评价、反馈；管理员侧维护菜品与处理意见。</div>
+      <div class="role-grid">
+        <button class="role-card on" data-act="pick-role" data-role="student">
+          <div class="ic">🎓</div>
+          <b>我是学生</b>
+          <small>浏览今日菜单、打卡就餐、给菜打分、向窗口提意见、查看自己的消费与营养统计</small>
+        </button>
+        <button class="role-card" data-act="pick-role" data-role="admin">
+          <div class="ic">🧑‍🍳</div>
+          <b>我是食堂管理员</b>
+          <small>受理并回复师生意见、维护各食堂菜品与价格、查看运营数据与全部处理记录</small>
+        </button>
       </div>
-      <div class="field">
-        <label for="sid">学号（选填）</label>
-        <input id="sid" placeholder="例如：2024003012" maxlength="14">
+      <div class="grid g2">
+        <div class="field">
+          <label for="nick">昵称</label>
+          <input id="nick" placeholder="例如：小林同学" maxlength="12">
+        </div>
+        <div class="field">
+          <label for="sid">学号（选填）</label>
+          <input id="sid" placeholder="例如：2024003012" maxlength="14">
+        </div>
       </div>
-    </div>
-    <button class="btn primary block" style="padding:14px; font-size:15px" data-act="enter">进入食堂 →</button>
-    <div class="gate-tip">
-      🔒 本机演示不做口令校验，所有数据只存在你自己的浏览器 localStorage 里，不上传任何服务器<br>
-      换浏览器或清除浏览数据会丢失自己发布的内容，属正常现象
+      <button class="btn primary block" style="padding:12px; font-size:14.5px" data-act="enter">进入食堂 →</button>
+      <div class="gate-foot">
+        <span class="tiny muted">清除浏览数据会丢失自己发布的内容</span>
+        <span class="tiny muted">数据仅存本机</span>
+      </div>
     </div>
   </div>
 </div>
@@ -756,6 +614,7 @@ body{background:#FFFCF7}
       </div>
     </div>
   </header>
+  <nav class="tabbar" id="tabbar"></nav>
   <main class="wrap" id="host"></main>
   <footer class="footer">
     <div class="wrap">
@@ -816,27 +675,27 @@ const CANTEENS=[
   hours:'早餐 6:30–9:00 ｜ 午餐 11:00–13:00 ｜ 晚餐 17:00–19:30',
   desc:'南区宿舍同学的一日三餐首选。基础家常菜齐全、价格亲民，烧鸭饭与三及第汤粉常年排队，赶时间窗口出餐很快。',
   wins:'自选称重餐、广式烧腊、麻辣烫、手工云吞、盖浇饭、石锅拌饭、炸鸡汉堡、水果捞',
-  gram:['#E2703A','#F0A03C']},
+  gram:['#C0552A','#D98A5B']},
  {id:'e0',code:'E-0',name:'E-0 食堂',area:'E 区 · 北区主食堂',tag:'规模最大 · 口味丰富',
   hours:'早餐 6:30–9:00 ｜ 午餐 10:30–13:30 ｜ 晚餐 16:30–20:00',
   desc:'全校规模最大的学生食堂，多层就餐区、座位充足。川湘粤菜系都有，自选餐、麻辣香锅、煲仔饭是三大人气担当。',
   wins:'自选餐、麻辣香锅、煲仔饭、面食、小炒、卤味',
-  gram:['#C85F2C','#E2703A']},
+  gram:['#A6402F','#C0552A']},
  {id:'e00',code:'E-00',name:'E-00 西餐厅',area:'北区 18 栋一层',tag:'西餐 · 咖啡 · 宵夜',
   hours:'早餐 7:00–9:00 ｜ 午餐 11:30–13:30 ｜ 晚餐 17:00–19:00 ｜ 宵夜 19:00–22:00',
   desc:'装修简约，有沙发卡座与吧台，适合自习、约会和小聚。供应扒类、焗饭意面、咖啡甜品，晚上还有宵夜时段。',
   wins:'黑椒牛扒、焗饭意面、汉堡炸物、咖啡、甜品、沙拉轻食',
-  gram:['#B26A2E','#F0A03C']},
+  gram:['#7C5433','#A9761F']},
  {id:'c00',code:'C-00',name:'C-00 湖景食堂',area:'C 区 · 图书馆旁',tag:'临湖景观 · 拍照打卡',
   hours:'早茶 7:00–10:00 ｜ 午餐 11:00–13:30 ｜ 晚餐 17:00–20:00',
   desc:'环境最好的食堂，靠窗位置可以看见湖景，很多人专程来拍照。粤式早茶、烧腊、铁板烧做得精致，适合慢下来吃一顿。',
   wins:'粤式早茶、烧腊、铁板烧、干锅、轻食套餐',
-  gram:['#E2703A','#FFD08A']},
+  gram:['#A9761F','#D8B27A']},
  {id:'zy',code:'竹韵',name:'竹韵食堂',area:'D 区 · 竹韵（教工 + 学生共用）',tag:'烧烤 · 烤鱼 · 聚餐',
   hours:'午餐 11:00–13:30 ｜ 晚餐 16:30–21:00 ｜ 夜宵烧烤至 22:30',
   desc:'教工食堂，学生同样可以就餐。设有火锅与烧烤档口，菜式最多、口味偏重，糖醋排骨、顺德捞鸡、烤鱼都是招牌，宿舍聚餐首选。',
   wins:'广式烧腊、烤鱼烧烤、小炒、火锅、水煮牛肉、顺德捞鸡',
-  gram:['#8A5A2B','#E2703A']}
+  gram:['#6B4526','#8A5A2B']}
 ];
 
 // id, 食堂, 名称, 品类, 供餐时段
@@ -1065,18 +924,28 @@ function stars(r,size){
 const D=id=>db.dishes.find(x=>x.id===id);
 const W=id=>db.windows.find(x=>x.id===id);
 const C=id=>db.canteens.find(x=>x.id===id);
-/* 封面配色：蓝色 / 青绿色系（按 id+名称 确定性取色，每次渲染结果一致） */
+/* 封面配色：暖色系（按 id+名称 确定性取色，每次渲染一致），用于头像等小面积色块 */
 const COVER_GRADS=[
- 'linear-gradient(135deg,#14B8A6,#0EA5E9)',  // 青绿 → 天蓝
- 'linear-gradient(135deg,#0EA5E9,#2563EB)',  // 天蓝 → 宝蓝
- 'linear-gradient(135deg,#22D3EE,#14B8A6)',  // 亮青 → 青绿
- 'linear-gradient(135deg,#0D9488,#0EA5E9)',  // 深青绿 → 天蓝
- 'linear-gradient(135deg,#0284C7,#22D3EE)',  // 海蓝 → 亮青
- 'linear-gradient(135deg,#0F766E,#3B82F6)'   // 墨青绿 → 蓝
+ 'linear-gradient(135deg,#C0552A,#8E332C)',  // 焦糖 → 砖红
+ 'linear-gradient(135deg,#A9761F,#C0552A)',  // 琥珀 → 焦糖
+ 'linear-gradient(135deg,#446B52,#6F8A5E)',  // 墨绿 → 苔绿
+ 'linear-gradient(135deg,#8A5A2B,#C0552A)',  // 咖色 → 焦糖
+ 'linear-gradient(135deg,#2D5566,#446B52)',  // 墨青 → 墨绿
+ 'linear-gradient(135deg,#9A6B44,#A9761F)'   // 陶土 → 琥珀
 ];
 function coverOf(o){return COVER_GRADS[hashHue(o.id+(o.name||''))%COVER_GRADS.length]}
-function cover(o,cls,size){
-  return`<div class="cover ${cls||''}" style="background:${coverOf(o)};${size||''}"><span>${esc(String(o.name).slice(0,1))}</span></div>`;
+/* 品类字形：按窗口品类取食物图标，替代原来的单字色块 */
+const CAT_GLYPH={
+ '家常自选':'🍚','盖饭':'🍛','川湘小炒':'🥘','汤锅粉面':'🍜','面食':'🍜','韩式':'🍲',
+ '西式快餐':'🍗','甜品饮品':'🍮','粤式':'🥟','西餐':'🥩','轻食':'🥗','铁板':'🍳',
+ '干锅':'🍲','火锅':'🍲','烧烤夜宵':'🐟','卤味':'🍗','小吃':'🍢'
+};
+function glyphOf(o){const w=o&&o.windowId?W(o.windowId):null; return CAT_GLYPH[(w&&w.cat)||'']||'🍽'}
+/* 菜品封面：浅色底 + 品类字形，可追加角标内容 */
+function dishCover(d,style,inner){
+  const w=W(d.windowId), c=w?C(w.canteenId):null;
+  const tint=(c&&c.gram[0])||'var(--accent)';
+  return`<div class="cover" style="--tint:${tint};${style||''}"><span class="glyph">${glyphOf(d)}</span>${inner||''}</div>`;
 }
 function dishRev(id){return db.reviews.filter(r=>r.dishId===id&&!r.removed)}
 function dishRating(id){const rs=dishRev(id);return rs.length?rs.reduce((a,b)=>a+b.rating,0)/rs.length:0}
@@ -1131,8 +1000,10 @@ function go(view,arg){
   render();
 }
 function renderNav(){
-  $('#navs').innerHTML=NAVS.filter(n=>!n.guard||isAdmin())
+  const html=NAVS.filter(n=>!n.guard||isAdmin())
     .map(n=>`<button class="${state.view===n.v?'on':''}" data-act="go" data-view="${n.v}">${n.n}</button>`).join('');
+  $('#navs').innerHTML=html;
+  $('#tabbar').innerHTML=html;
   const p=db.profile,ntop=esc((p.nickname||'同学').slice(0,1));
   $('#ava').textContent=ntop;
   $('#ava').style.background=isAdmin()?'#8A5A2B':'var(--accent)';
@@ -1188,9 +1059,9 @@ menu:{
         <h1>今天吃点什么好？</h1>
         <p>南区 A-0 的家常菜、北区 E-0 的麻辣香锅、E-00 的咖啡宵夜、C-00 湖景的早茶，还有竹韵的烤鱼——${MEALS[meal].n}时段 ${MEALS[meal].t}。</p>
         <div class="hero-btns">
-          <button class="btn solid" data-act="go" data-view="menu">浏览今日菜单</button>
-          <button class="btn" data-act="go" data-view="rank">看看谁最好吃</button>
-          <button class="btn" data-act="go" data-view="feedback">我要提意见</button>
+          <button class="btn light" data-act="go" data-view="menu">浏览今日菜单</button>
+          <button class="btn glass" data-act="go" data-view="rank">看看谁最好吃</button>
+          <button class="btn glass" data-act="go" data-view="feedback">我要提意见</button>
         </div>
         <div class="hero-stats">
           <div><b>${pool.length}</b><small>今日${MEALS[meal].n}供应</small></div>
@@ -1200,15 +1071,15 @@ menu:{
         </div>
       </div>
       ${hero?`<div class="hero-dish">
-        ${cover(hero,'', 'width:74px;height:74px;border-radius:16px;font-size:28px;background:rgba(255,255,255,.26)')}
+        ${dishCover(hero,'width:72px;height:72px;border-radius:10px;font-size:30px')}
         <div class="info">
           <small>今日${MEALS[meal].n}推荐 · ${esc(W(hero.windowId).name)}</small>
           <b>${esc(hero.name)}</b>
           ${stars(dishRating(hero.id),'13px')}
-          <span class="price">${money(hero.price)} <span style="font-size:12px;font-weight:500;opacity:.9">· ${hero.kcal} kcal</span></span>
-          <div style="display:flex;gap:7px;margin-top:9px">
-            <button class="btn sm" style="background:#fff;color:var(--orange);border-color:#fff" data-act="open-dish" data-id="${hero.id}">看看详情</button>
-            <button class="btn sm" style="background:rgba(255,255,255,.24);color:#fff;border-color:rgba(255,255,255,.5)" data-act="eat" data-id="${hero.id}">我吃了这道菜</button>
+          <span class="price">${money(hero.price)}<span style="font-size:11.5px;font-weight:500;color:var(--t3);margin-left:5px">· ${hero.kcal} kcal</span></span>
+          <div style="display:flex;gap:7px;margin-top:10px">
+            <button class="btn sm primary" data-act="open-dish" data-id="${hero.id}">看看详情</button>
+            <button class="btn sm ghost" data-act="eat" data-id="${hero.id}">我吃了</button>
           </div>
         </div>
       </div>`:''}
@@ -1258,19 +1129,17 @@ menu:{
 function dishCard(d){
   const w=W(d.windowId),c=C(w.canteenId),r=dishRating(d.id),rt=dishRev(d.id).length;
   const fav=(db.favorites||[]).includes(d.id);
+  const badge=(d.tags[0]&&d.tags[0]!=='家常')?`<span class="badge">${esc(d.tags[0])}</span>`:'';
+  const marks=`${badge}<span class="kcal">🔥 ${d.kcal} kcal</span>`;
   return`<article class="dish" data-act="open-dish" data-id="${d.id}">
-    <div class="cover" style="background:${coverOf(d)}">
-      <span>${esc(d.name.slice(0,1))}</span>
-      ${(d.tags[0]&&d.tags[0]!=='家常')?`<span class="badge">${esc(d.tags[0])}</span>`:''}
-      <span class="kcal">🔥 ${d.kcal} kcal</span>
-    </div>
+    ${dishCover(d,'height:104px',marks)}
     <div class="body">
       <h4>${esc(d.name)}</h4>
       <div class="from">${esc(c.name)} · ${esc(w.name)}</div>
       <div class="tags">${d.tags.filter(t=>t!=='家常').slice(0,3).map(t=>`<span class="tag ${tagCls(t)}">${esc(t)}</span>`).join('')}</div>
       <div class="foot">
         <span class="price">${money(d.price)}<small> 元</small></span>
-        <span style="display:flex;align-items:center;gap:6px">${stars(r,'13px')}<span class="tiny num" style="color:var(--t3)">${rt?r.toFixed(1)+' ('+rt+')':'暂无'}</span></span>
+        <span style="display:flex;align-items:center;gap:5px;flex-shrink:0">${stars(r,'12.5px')}<span class="tiny num" style="color:var(--t3)">${rt?r.toFixed(1)+' ('+rt+')':'暂无'}</span></span>
       </div>
       <div class="acts">
         <button class="btn sm primary" data-act="eat" data-id="${d.id}">我吃了这道菜</button>
@@ -1290,7 +1159,7 @@ function canteenCard(c){
   const ds=liveDishes().filter(d=>W(d.windowId).canteenId===c.id);
   const avg=ds.length?ds.reduce((a,b)=>a+dishRating(b.id),0)/ds.length:0;
   return`<article class="cant" data-act="set-cid-card" data-id="${c.id}">
-    <div class="top" style="background:linear-gradient(135deg,${c.gram[0]},${c.gram[1]})">
+    <div class="top" style="--tint:${c.gram[0]}">
       <div class="code">${esc(c.code)}</div>
       <h3>${esc(c.name)}</h3>
       <div class="area">${esc(c.area)}</div>
@@ -1301,7 +1170,7 @@ function canteenCard(c){
         <span class="tag green">均分 ${avg.toFixed(1)}</span>
         <span class="tag">${ds.length} 道菜</span>
       </div>
-      <p style="margin-top:12px">${esc(c.desc)}</p>
+      <p style="margin-top:11px">${esc(c.desc)}</p>
       <div class="wins"><b>主要窗口：</b>${esc(c.wins)}</div>
       <div class="wins"><b>营业时间：</b>${esc(c.hours)}</div>
     </div>
@@ -1333,7 +1202,7 @@ dish:{
 
     <div class="card" style="padding:26px;margin-bottom:22px;overflow:hidden">
       <div style="display:grid;grid-template-columns:220px 1fr;gap:26px;align-items:start">
-        ${cover(d,'','height:200px;border-radius:var(--r);font-size:78px')}
+        ${dishCover(d,'height:220px;border-radius:var(--r);font-size:78px')}
         <div>
           <h1 style="font-size:32px;font-weight:800;letter-spacing:-.7px">${esc(d.name)}</h1>
           <div style="display:flex;align-items:center;gap:10px;margin:9px 0 12px;flex-wrap:wrap">
@@ -1354,7 +1223,7 @@ dish:{
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <button class="btn primary" data-act="eat" data-id="${d.id}">我吃了这道菜</button>
-            <button class="btn green" data-act="open-review" data-id="${d.id}">给这道菜打分</button>
+            <button class="btn ghost" data-act="open-review" data-id="${d.id}">☆ 给这道菜打分</button>
           </div>
         </div>
       </div>
@@ -1362,7 +1231,7 @@ dish:{
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center">
         <div>
           <h4 style="font-size:15px;font-weight:700;margin-bottom:12px">营养结构（按热量占比）</h4>
-          ${[['蛋白质',d.protein,pk,'var(--grad)'],['脂肪',d.fat,fk,'linear-gradient(90deg,#F0A03C,#FFD08A)'],['碳水化合物',d.carb,ck,'linear-gradient(90deg,#C85F2C,#E2703A)']]
+          ${[['蛋白质',d.protein,pk,'#C0552A'],['脂肪',d.fat,fk,'#A9761F'],['碳水化合物',d.carb,ck,'#446B52']]
             .map(([n,g,k,bg])=>`<div style="margin-bottom:11px">
               <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px">
                 <span>${n} <b class="num">${g} g</b></span><span class="muted num">${Math.round(k/tk*100)}%</span>
@@ -1387,7 +1256,7 @@ dish:{
     ${rs.length?`<div class="grid g2">${rs.map(r=>`
       <div class="card flat anim">
         <div style="display:flex;align-items:center;gap:11px;margin-bottom:10px">
-          <div class="cover" style="width:38px;height:38px;border-radius:12px;font-size:15px;flex-shrink:0;background:${coverOf({id:r.author,name:r.author})}"><span>${esc(r.author.slice(0,1))}</span></div>
+          <div class="cover cover-xs" style="width:38px;height:38px;border-radius:12px;font-size:15px;flex-shrink:0;background:${coverOf({id:r.author,name:r.author})}"><span>${esc(r.author.slice(0,1))}</span></div>
           <div style="flex:1"><b style="font-size:14px">${esc(r.author)}</b>
             <div style="display:flex;align-items:center;gap:7px">${stars(r.rating,'12px')}<small class="muted tiny">${ago(r.createdAt)}</small></div></div>
           <button class="btn sm ghost" data-act="like-review" data-id="${r.id}">👍 ${r.likes}</button>
@@ -1414,10 +1283,10 @@ rank:{
     const top=list.slice(0,3); const rest=list.slice(3);
     const medal=['🥇','🥈','🥉'], mt=['gold','silver','bronze'];
     return`
-    <div class="anim" style="margin:26px 0 18px">
+    <div class="page-head anim">
       <span class="eyebrow">RANKING</span>
-      <h1 style="font-size:32px;font-weight:800;letter-spacing:-.7px">食堂窗口口碑排行</h1>
-      <p class="muted" style="margin-top:7px">数据来自同学真实评分，按平均分排序；只统计有同学在售菜品的窗口。</p>
+      <h1>食堂窗口口碑排行</h1>
+      <p>数据来自同学真实评分，按平均分排序；只统计有在售菜品的窗口。</p>
     </div>
     <div class="chips" style="margin-bottom:22px">
       <span class="lb">食堂</span>
@@ -1425,14 +1294,14 @@ rank:{
       ${CANTEENS.map(c=>`<button class="chip ${cid===c.id?'on':''}" data-act="set-rcid" data-v="${c.id}">${c.name}</button>`).join('')}
     </div>
 
-    ${top.length?`<div class="section-title"><div><h2>🏅 前三强</h2><div class="sub">${cid==='all'?'全校范围':esc(C(cid).name)+' 范围'}评分最高的三个窗口</div></div></div>
+    ${top.length?`<div class="section-title"><div><h2>前三强</h2><div class="sub">${cid==='all'?'全校范围':esc(C(cid).name)+' 范围'}评分最高的三个窗口</div></div></div>
     <div class="grid g3">${top.map((x,i)=>`
-      <div class="card anim" style="padding:0;overflow:hidden;border:2px solid ${['#E2703A','#F0A03C','#FFD08A'][i]};box-shadow:0 12px 30px rgba(226,112,58,.10)">
+      <div class="card anim podium" style="padding:0;overflow:hidden;border:1px solid var(--line);border-top:3px solid ${['#A9761F','#8C8279','#9A6B44'][i]}">
         <div style="padding:20px 22px 6px;display:flex;align-items:center;gap:10px">
           <span style="font-size:30px">${medal[i]}</span>
           <div><b style="font-size:18px">${esc(x.w.name)}</b><div class="tiny muted">${esc(x.c.name)} · ${esc(x.w.cat)}</div></div>
         </div>
-        <div style="padding:8px 22px 22px">
+        <div style="padding:8px 22px 22px;display:flex;flex-direction:column;flex:1">
           <div style="display:flex;align-items:baseline;gap:9px;margin:6px 0 8px">
             <span style="font-size:38px;font-weight:800;color:var(--orange);line-height:1">${x.s.avg.toFixed(1)}</span>
             ${stars(x.s.avg,'15px')}
@@ -1441,8 +1310,8 @@ rank:{
             <span class="tag">${x.s.count} 条评价</span><span class="tag gray">${x.ds.length} 道在售</span>
             <span class="tag green">均价 ${money(x.ds.reduce((a,b)=>a+b.price,0)/x.ds.length)}</span>
           </div>
-          <div class="tiny muted" style="margin-top:12px;line-height:1.8">代表菜：${x.ds.slice().sort((a,b)=>dishRating(b.id)-dishRating(a.id)).slice(0,3).map(d=>esc(d.name)).join('、')}</div>
-          <button class="btn primary sm block" style="margin-top:14px" data-act="goto-window" data-id="${x.w.id}">查看该窗口菜品</button>
+          <div class="tiny muted" style="margin:12px 0 14px;line-height:1.8">代表菜：${x.ds.slice().sort((a,b)=>dishRating(b.id)-dishRating(a.id)).slice(0,3).map(d=>esc(d.name)).join('、')}</div>
+          <button class="btn primary sm block" style="margin-top:auto;padding-top:2px" data-act="goto-window" data-id="${x.w.id}">查看该窗口菜品</button>
         </div>
       </div>`).join('')}</div>`:''}
 
@@ -1450,7 +1319,7 @@ rank:{
       <div class="sub">综合平均分、评价条数与菜品丰富度排序</div></div></div>
     ${rest.length?`<div class="rows">${rest.map((x,i)=>`
       <div class="row anim">
-        <div style="width:40px;height:40px;border-radius:12px;background:var(--grad-soft);display:grid;place-items:center;font-weight:800;color:var(--orange);flex-shrink:0">${i+4}</div>
+        <div class="rank-badge">${i+4}</div>
         <div style="flex:1;min-width:0">
           <b style="font-size:15.5px">${esc(x.w.name)}</b>
           <div class="tiny muted">${esc(x.c.name)} · ${esc(x.w.cat)} · ${x.ds.length} 道在售</div>
@@ -1485,10 +1354,10 @@ feedback:{
       return ca-cb||a.name.localeCompare(b.name);
     });
     return`
-    <div class="anim" style="margin:26px 0 18px">
+    <div class="page-head anim">
       <span class="eyebrow">FEEDBACK</span>
-      <h1 style="font-size:32px;font-weight:800;letter-spacing:-.7px">意见反馈与投诉处理</h1>
-      <p class="muted" style="margin-top:7px">饭菜质量、卫生状况、价格收费、服务态度——直接反馈到具体窗口，${isAdmin()?'由你（食堂管理员）受理回复':'食堂管理员会在线受理并回复'}。</p>
+      <h1>意见反馈与投诉处理</h1>
+      <p>饭菜质量、卫生状况、价格收费、服务态度——直接反馈到具体窗口，${isAdmin()?'由你（食堂管理员）受理回复':'食堂管理员会在线受理并回复'}。</p>
     </div>
 
     ${isAdmin()?'':`<div class="card" style="padding:26px;margin-bottom:24px">
@@ -1496,7 +1365,7 @@ feedback:{
       <div class="grid g2" style="margin-bottom:14px">
         <div class="field" style="margin:0">
           <label>反馈窗口</label>
-          <select class="sel" data-act="set-fbwin" style="width:100%;border-radius:var(--r-sm);padding:11px 14px">
+          <select class="sel" data-act="set-fbwin" style="width:100%">
             ${opts.map(w=>`<option value="${w.id}" ${state.fbWin===w.id?'selected':''}>${esc(C(w.canteenId).name)} · ${esc(w.name)}</option>`).join('')}
           </select>
         </div>
@@ -1529,7 +1398,7 @@ feedback:{
           </div>
           <p style="font-size:14.5px;color:var(--t2);line-height:1.8">${esc(f.text)}</p>
           <div style="display:flex;gap:9px;margin-top:14px;flex-wrap:wrap">
-            <input class="field" id="rp-${f.id}" placeholder="输入回复内容…" style="flex:1;min-width:220px;padding:10px 14px;border:1.5px solid rgba(14,165,233,.18);border-radius:var(--r-sm);font-size:14px;font-family:inherit;outline:none">
+            <input class="inp" id="rp-${f.id}" placeholder="输入回复内容…" style="flex:1;min-width:220px">
             <button class="btn green sm" data-act="reply-fb" data-id="${f.id}">✓ 受理并回复</button>
             <button class="btn ghost sm" data-act="reject-fb" data-id="${f.id}">✕ 驳回</button>
           </div>
@@ -1558,9 +1427,9 @@ feedback:{
           <span class="tiny muted">${fmtDT(f.createdAt)}</span>
         </div>
         <p style="font-size:14.5px;color:var(--t2);line-height:1.8">${esc(f.text)}</p>
-        ${f.reply?`<div style="margin-top:12px;padding:13px 15px;background:${f.status==='resolved'?'rgba(22,160,133,.06)':'rgba(229,72,77,.06)'};border-left:3px solid ${f.status==='resolved'?'var(--green)':'var(--danger)'};border-radius:0 var(--r-sm) var(--r-sm) 0">
-          <b class="tiny" style="color:${f.status==='resolved'?'var(--green)':'var(--danger)'}">管理员回复 · ${f.repliedAt?fmtDT(f.repliedAt):''}</b>
-          <p style="font-size:14px;margin-top:5px;line-height:1.75">${esc(f.reply)}</p></div>`:
+        ${f.reply?`<div class="reply ${f.status==='rejected'?'no':''}">
+          <b>管理员回复 · ${f.repliedAt?fmtDT(f.repliedAt):''}</b>
+          <p>${esc(f.reply)}</p></div>`:
           `<div class="tiny muted" style="margin-top:12px">⏳ 等待食堂管理员受理…</div>`}
       </div>`}).join('')}</div>`:
       `<div class="empty"><div class="ic">📭</div><b>该状态下暂无反馈</b><small>换个筛选条件看看</small></div>`}
@@ -1603,10 +1472,10 @@ stats:{
     }).sort((x,y)=>y.c-x.c).slice(0,5);
 
     return`
-    <div class="anim" style="margin:26px 0 18px">
+    <div class="page-head anim">
       <span class="eyebrow">MY STATS</span>
-      <h1 style="font-size:32px;font-weight:800;letter-spacing:-.7px">我的消费与营养</h1>
-      <p class="muted" style="margin-top:7px">在菜单页点「我吃了这道菜」即可打卡，这里会自动累计金额、热量与三大营养素。</p>
+      <h1>我的消费与营养</h1>
+      <p>在菜单页点「我吃了这道菜」即可打卡，这里会自动累计金额、热量与三大营养素。</p>
     </div>
 
     <div class="grid g4" style="margin-bottom:22px">
@@ -1620,7 +1489,7 @@ stats:{
         <div class="vl" style="color:var(--info)">${cur.length?money(spent/cur.length):'¥0'}</div>
         <div class="ds">深技大均值约 ¥10–15 / 餐</div></div>
       <div class="stat amber"><div class="lb">🔥 本月摄入</div>
-        <div class="vl" style="color:#0E7490">${Math.round(sum(cur.map(m=>m.kcal))/1000*10)/10}<small>千 kcal</small></div>
+        <div class="vl" style="color:var(--amber)">${Math.round(sum(cur.map(m=>m.kcal))/1000*10)/10}<small>千 kcal</small></div>
         <div class="ds">日均 ${cur.length?Math.round(sum(cur.map(m=>m.kcal))/30):0} kcal</div></div>
     </div>
 
@@ -1635,11 +1504,11 @@ stats:{
       <div class="card">
         <h3 style="font-size:17px;font-weight:700;margin-bottom:16px">本月三大营养素结构</h3>
         <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
-          <div class="ring" style="background:conic-gradient(#E2703A 0 ${a}%, #F0A03C ${a}% ${a+bTmp}%, #C85F2C ${a+bTmp}% 100%)">
+          <div class="ring" style="background:conic-gradient(#C0552A 0 ${a}%, #A9761F ${a}% ${a+bTmp}%, #446B52 ${a+bTmp}% 100%)">
             <div class="cap"><b>${Math.round(tk)}</b><small>本月 kcal</small></div>
           </div>
           <div class="legend" style="flex:1;min-width:180px">
-            ${[['蛋白质',pBlock,pk,'#E2703A'],['脂肪',fBlock,fk,'#F0A03C'],['碳水化合物',cBlock,ck,'#C85F2C']]
+            ${[['蛋白质',pBlock,pk,'#C0552A'],['脂肪',fBlock,fk,'#A9761F'],['碳水化合物',cBlock,ck,'#446B52']]
               .map(([n,g,k,color])=>`<div class="item"><span class="dot" style="background:${color}"></span>
                 <span>${n}</span><b class="num">${Math.round(g)} g · ${Math.round(k/tk*100)}%</b></div>`).join('')}
             <div class="sep" style="margin:10px 0"></div>
@@ -1649,10 +1518,10 @@ stats:{
       </div>
     </div>
 
-    <div class="grid g2" style="margin-bottom:22px">
+    <div class="grid g2" style="margin-bottom:22px;align-items:start">
       <div class="card">
         <h3 style="font-size:17px;font-weight:700;margin-bottom:14px">本月食堂消费分布</h3>
-        ${cRows.length?cRows.map(([cid,v])=>{const c=C(cid)||{name:'未知',gram:['#E2703A','#F0A03C']};
+        ${cRows.length?cRows.map(([cid,v])=>{const c=C(cid)||{name:'未知',gram:['#C0552A','#D98A5B']};
           return`<div style="margin-bottom:12px">
             <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px">
               <span>${esc(c.name)}</span><b class="num">${money(v)}</b></div>
@@ -1663,7 +1532,7 @@ stats:{
         <h3 style="font-size:17px;font-weight:700;margin-bottom:14px">我最常吃的菜 Top 5</h3>
         ${topDishes.length?`<div class="rows">${topDishes.map((x,i)=>`
           <div class="row" style="padding:11px 14px">
-            <div class="cover" style="width:34px;height:34px;border-radius:10px;font-size:14px;flex-shrink:0;background:${coverOf({id:x.name,name:x.name})}"><span>${esc(x.name.slice(0,1))}</span></div>
+            <div class="cover cover-xs" style="width:34px;height:34px;border-radius:10px;font-size:14px;flex-shrink:0;background:${coverOf({id:x.name,name:x.name})}"><span>${esc(x.name.slice(0,1))}</span></div>
             <div style="flex:1"><b style="font-size:14px">${esc(x.name)}</b>
               <div class="tiny muted">累计消费 ${money(x.spent)}</div></div>
             <span class="tag amber">${i+1}</span>
@@ -1680,11 +1549,11 @@ stats:{
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
           <b style="font-size:14px">${esc(date)}</b>
           <span class="tiny muted">共 ${arr.length} 条 · ${money(sum(arr.map(m=>m.price)))} · ${sum(arr.map(m=>m.kcal))} kcal</span>
-          <div style="flex:1;height:1px;background:rgba(14,165,233,.13)"></div>
+          <div style="flex:1;height:1px;background:var(--line)"></div>
         </div>
         <div class="rows">${arr.map(m=>{const w=db.windows.find(x=>x.id===m.windowId);const c=w?C(w.canteenId):null;
           return`<div class="row" style="padding:11px 15px">
-            <div class="cover" style="width:36px;height:36px;border-radius:11px;font-size:15px;flex-shrink:0;background:${coverOf({id:m.dishName,name:m.dishName})}"><span>${esc(m.dishName.slice(0,1))}</span></div>
+            <div class="cover cover-xs" style="width:36px;height:36px;border-radius:11px;font-size:15px;flex-shrink:0;background:${coverOf({id:m.dishName,name:m.dishName})}"><span>${esc(m.dishName.slice(0,1))}</span></div>
             <div style="flex:1;min-width:0"><b style="font-size:14.5px">${esc(m.dishName)}</b>
               <div class="tiny muted">${c?esc(c.name)+(w?' · '+esc(w.name):''):''}</div></div>
             <span class="tag gray">${m.kcal} kcal</span>
@@ -1710,10 +1579,10 @@ admin:{
       .sort((a,b)=>(a.removed?1:0)-(b.removed?1:0)||W(a.windowId).canteenId.localeCompare(W(b.windowId).canteenId)||a.price-b.price);
     const logs=db.adminLogs.slice().sort((a,b)=>b.createdAt-a.createdAt);
     return`
-    <div class="anim" style="margin:26px 0 18px">
+    <div class="page-head anim">
       <span class="eyebrow">ADMIN</span>
-      <h1 style="font-size:32px;font-weight:800;letter-spacing:-.7px">食堂管理后台</h1>
-      <p class="muted" style="margin-top:7px">受理师生意见、维护五大食堂菜品与价格，所有操作会写入处理记录。</p>
+      <h1>食堂管理后台</h1>
+      <p>受理师生意见、维护五大食堂菜品与价格，所有操作会写入处理记录。</p>
     </div>
 
     <div class="grid g4" style="margin-bottom:22px">
@@ -1721,7 +1590,7 @@ admin:{
         <div class="ds">共 ${db.dishes.length} 道（含下架）</div></div>
       <div class="stat green"><div class="lb">今日评价</div><div class="vl" style="color:var(--green)">${revToday}</div>
         <div class="ds">累计 ${db.reviews.filter(r=>!r.removed).length} 条</div></div>
-      <div class="stat amber"><div class="lb">待处理反馈</div><div class="vl" style="color:#0E7490">${pending.length}</div>
+      <div class="stat amber"><div class="lb">待处理反馈</div><div class="vl" style="color:var(--amber)">${pending.length}</div>
         <div class="ds">共 ${db.feedbacks.length} 条反馈</div></div>
       <div class="stat blue"><div class="lb">本月打卡</div><div class="vl" style="color:var(--info)">${eatMonth}</div>
         <div class="ds">累计 ${db.meals.length} 次就餐</div></div>
@@ -1737,33 +1606,31 @@ admin:{
         </select>
         <button class="btn primary sm" data-act="add-dish">＋ 新增菜品</button>
       </div>
-      <div style="overflow:auto;max-height:460px">
-        <table style="width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px">
-          <thead><tr style="text-align:left;color:var(--t3);font-size:12px;border-bottom:1.5px solid rgba(14,165,233,.14)">
-            <th style="padding:9px 10px">菜品</th><th style="padding:9px 10px">所属食堂 / 窗口</th>
-            <th style="padding:9px 10px">价格</th><th style="padding:9px 10px">热量</th>
-            <th style="padding:9px 10px">评分</th><th style="padding:9px 10px">状态</th><th style="padding:9px 10px;text-align:right">操作</th>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr>
+            <th>菜品</th><th>所属食堂 / 窗口</th><th>价格</th><th>热量</th><th>评分</th><th>状态</th><th style="text-align:right">操作</th>
           </tr></thead>
           <tbody>${dishes.map(d=>{const w=W(d.windowId),c=C(w.canteenId),r=dishRating(d.id);
-            return`<tr style="border-bottom:1px solid rgba(14,165,233,.07);${d.removed?'opacity:.5':''}">
-              <td style="padding:10px"><div style="display:flex;align-items:center;gap:9px">
-                <span class="cover" style="width:30px;height:30px;border-radius:9px;font-size:13px;flex-shrink:0;background:${coverOf(d)}"><span>${esc(d.name.slice(0,1))}</span></span>
+            return`<tr class="${d.removed?'off':''}">
+              <td><div style="display:flex;align-items:center;gap:9px">
+                <span class="cover cover-xs" style="width:30px;height:30px;border-radius:8px;font-size:15px;flex-shrink:0;--tint:${c.gram[0]}"><span class="glyph">${glyphOf(d)}</span></span>
                 <b>${esc(d.name)}</b></div></td>
-              <td style="padding:10px" class="muted">${esc(c.code)} · ${esc(w.name)}</td>
-              <td style="padding:10px"><b class="num" style="color:var(--orange)">${money(d.price)}</b></td>
-              <td style="padding:10px" class="num muted">${d.kcal} kcal</td>
-              <td style="padding:10px">${r?`<span class="score num">${r.toFixed(1)}</span>`:'<span class="muted">—</span>'}</td>
-              <td style="padding:10px">${d.removed?'<span class="tag red">已下架</span>':'<span class="tag green">在售</span>'}</td>
-              <td style="padding:10px;text-align:right;white-space:nowrap">
+              <td class="muted">${esc(c.code)} · ${esc(w.name)}</td>
+              <td><b class="num" style="color:var(--orange)">${money(d.price)}</b></td>
+              <td class="num muted">${d.kcal} kcal</td>
+              <td>${r?`<span class="score num">${r.toFixed(1)}</span>`:'<span class="muted">—</span>'}</td>
+              <td>${d.removed?'<span class="tag red">已下架</span>':'<span class="tag green">在售</span>'}</td>
+              <td style="text-align:right;white-space:nowrap">
                 <button class="btn ghost sm" data-act="edit-price" data-id="${d.id}">改价</button>
-                <button class="btn ${d.removed?'green':'danger'} sm" data-act="toggle-dish" data-id="${d.id}">${d.removed?'恢复':'下架'}</button>
+                <button class="btn ${d.removed?'soft-green':'soft-danger'} sm" data-act="toggle-dish" data-id="${d.id}">${d.removed?'恢复':'下架'}</button>
               </td></tr>`}).join('')}</tbody>
         </table>
       </div>
       <div class="tiny muted" style="margin-top:12px">共 ${dishes.length} 道 · 下架后学生端立即不可见，可随时恢复</div>
     </div>
 
-    <div class="grid g2">
+    <div class="grid g2" style="align-items:start">
       <div class="card">
         <h2 style="font-size:18px;font-weight:700;margin-bottom:14px">待受理反馈 <span class="tag amber">${pending.length}</span></h2>
         ${pending.length?`<div class="rows">${pending.slice(0,6).map(f=>{const w=W(f.windowId),c=C(w.canteenId);
@@ -1774,7 +1641,7 @@ admin:{
             </div>
             <p class="tiny" style="color:var(--t2);line-height:1.75">${esc(f.text)}</p>
             <div style="display:flex;gap:8px;width:100%">
-              <input id="ad-${f.id}" placeholder="回复内容…" style="flex:1;min-width:130px;padding:8px 12px;border:1.5px solid rgba(14,165,233,.18);border-radius:var(--r-sm);font-size:13px;font-family:inherit;outline:none">
+              <input class="inp" id="ad-${f.id}" placeholder="回复内容…" style="flex:1;min-width:130px">
               <button class="btn green sm" data-act="reply-fb" data-id="${f.id}">受理回复</button>
               <button class="btn ghost sm" data-act="reject-fb" data-id="${f.id}">驳回</button>
             </div></div>`}).join('')}</div>`:
@@ -1782,11 +1649,9 @@ admin:{
       </div>
       <div class="card">
         <h2 style="font-size:18px;font-weight:700;margin-bottom:14px">处理记录 <span class="tiny muted">（${logs.length}）</span></h2>
-        ${logs.length?`<div style="position:relative;padding-left:20px">
-          <div style="position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--orange),rgba(20,184,166,.25))"></div>
-          ${logs.slice(0,12).map(l=>`<div style="position:relative;margin-bottom:16px">
-            <span style="position:absolute;left:-18px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 3px rgba(14,165,233,.14)"></span>
-            <b style="font-size:14px">${esc(l.action)} · ${esc(l.target)}</b>
+        ${logs.length?`<div class="timeline">
+          ${logs.slice(0,12).map(l=>`<div class="tl-item">
+            <b>${esc(l.action)} · ${esc(l.target)}</b>
             <div class="tiny muted" style="margin-top:3px">${esc(l.detail)}</div>
             <div class="tiny" style="color:var(--t3);margin-top:2px">${fmtDT(l.createdAt)}</div>
           </div>`).join('')}</div>`:
@@ -1961,7 +1826,7 @@ Object.assign(ACTIONS,{
   'add-dish'(){
     modal(`<h3>新增菜品</h3>
       <div class="field" style="margin-top:12px"><label>所属窗口</label>
-        <select id="nw" style="width:100%;padding:11px 14px;border:1.5px solid rgba(14,165,233,.18);border-radius:var(--r-sm);font-size:14px;font-family:inherit">
+        <select id="nw" class="sel" style="width:100%">
         ${db.windows.filter(w=>!w.removed).map(w=>`<option value="${w.id}">${esc(C(w.canteenId).name)} · ${esc(w.name)}</option>`).join('')}
         </select></div>
       <div class="grid g2" style="gap:12px">
@@ -1972,7 +1837,7 @@ Object.assign(ACTIONS,{
         <div class="field" style="margin:0"><label>蛋白 g / 脂肪 g / 碳水 g</label>
           <div style="display:flex;gap:6px"><input id="npr" type="number" value="30" min="0"><input id="nf" type="number" value="25" min="0"><input id="nc" type="number" value="60" min="0"></div></div>
         <div class="field" style="margin:0"><label>供餐时段</label>
-          <select id="nm" multiple size="3" style="width:100%;padding:8px;border:1.5px solid rgba(14,165,233,.18);border-radius:var(--r-sm);font-family:inherit">
+          <select id="nm" multiple size="3" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:9px;font-family:inherit;font-size:13px;background:#fff;outline:none">
           <option value="breakfast" selected>早餐</option><option value="lunch" selected>午餐</option><option value="dinner" selected>晚餐</option><option value="supper">宵夜</option></select></div>
       </div>
       <div class="acts"><button class="btn ghost" data-act="modal-no">取消</button>
@@ -2050,3 +1915,4 @@ if(db.profile.nickname){ // 已设置过昵称，直接进站，无需重复选�
 </script>
 </body>
 </html>
+
