@@ -109,6 +109,16 @@ git config core.hooksPath .githooks
 git config --unset core.hooksPath
 ```
 
+## 交付打包
+
+提交前先确认工作区干净，再从当前提交生成只含受跟踪文件的 zip：
+
+```bash
+git archive --format=zip -o shitangzuoye-source.zip HEAD
+```
+
+压缩包不包含 `.git/`、`.codebuddy/`、`node_modules/`、测试临时文件和压缩包自身。当前项目压缩后约 1 MB，远低于 10 MB 的仓库体积上限。
+
 ## 数据说明
 
 - 所有数据存在浏览器 `localStorage` 的 `sztu_canteen_db_v1` 键下，**不上传服务器**。

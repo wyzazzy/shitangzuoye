@@ -14,3 +14,8 @@ Thumbs.db
 node_modules/
 coverage/
 *.tmp
+
+# 交付压缩包（提交用 zip 不进仓库，避免重复占体积）
+*.zip
+*.7z
+*.rar
