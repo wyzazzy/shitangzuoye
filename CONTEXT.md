@@ -16,7 +16,7 @@
 - **过程约束与门禁**：`AGENTS.md` 规定允许/禁止范围、密钥与依赖禁令、完成定义；`scripts/check-boundaries.cjs` 检查暂存区路径、密钥、外链和存储键；`scripts/quality-gate.cjs` 串起边界、语法、冒烟与契约检查；`.githooks/pre-commit` 在提交前运行同一门禁。Node 18+，无第三方 npm 依赖；契约测试在临时副本中运行，不写仓库内 `logs/tool-calls.jsonl`。
 - **工具**：`tools/menu-query.cjs` 是本地只读菜单查询工具，仅用 Node 内置模块，不接远程服务；边界见 `docs/tool-boundary.md`，调用记录 `logs/tool-calls.jsonl`。
 - **文档**：`AGENTS.md` 过程约束、`docs/data-fields.md` 字段表、`docs/api.md` 核心接口约定、`docs/tool-boundary.md` 工具边界；报告有第 1–2 周、第 3–4 周、氛围报告 03–06。
-- **版本**：本地 `main` 与远端同步；本期代码与文档改动均已提交推送。
+- **版本**：本地 `main` 保留实验 6 的代码与报告提交；远端同步状态以 `git status` 为准。
 
 ## 约定
 
