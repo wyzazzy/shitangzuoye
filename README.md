@@ -25,12 +25,12 @@ https://wyzazzy.github.io/shitangzuoye/
 可选的本地静态服务：
 
 ```bash
-cd /home/wyz/CodeBuddy/101
-python3 -m http.server 8000 --bind 0.0.0.0
+python -m http.server 8000
 # 浏览器访问 http://localhost:8000
 ```
 
-> 若在容器 / 远程环境里起服务，**必须绑 `0.0.0.0`**；只绑 `127.0.0.1` 会导致外部浏览器打不开。
+> 若在容器 / 远程环境里起服务，追加 `--bind 0.0.0.0`；只绑 `127.0.0.1` 会导致外部浏览器打不开。
+> 页面本身不需要 Node；只有质量门禁和测试脚本需要 Node 18+。
 
 首次进入填写昵称、学号（选填）并选择身份即可开始使用，无需注册密码。
 
@@ -77,6 +77,37 @@ python3 -m http.server 8000 --bind 0.0.0.0
 - **渲染架构**：一个路由变量 + 六个视图（`menu` / `dish` / `rank` / `feedback` / `stats` / `admin`）；新增视图只需 `Object.assign(VIEWS, {...})` 再往 `NAVS` 加一项。
 - **事件**：`document` 级委托读取 `data-act` 分发到 `ACTIONS`，每次重渲染无需重新绑定监听器，也避免了内联 `onclick` 的转义风险。
 - **图片位**：全部用 CSS 渐变色块 + 菜名首字生成封面（按 id + 名称做确定性哈希取色相），彻底杜绝外部资源依赖。
+
+## 质量门禁与提交前钩子
+
+过程约束写在 `AGENTS.md`。需要 Node.js 18+，项目不依赖任何第三方 npm 包。
+
+一条命令跑完全部检查：
+
+```bash
+node scripts/quality-gate.cjs
+```
+
+门禁依次执行：
+
+1. 暂存区边界检查：路径白名单、密钥模式、页面外链与存储键；
+2. 语法检查：`scripts/`、`tests/`、`tools/` 下的 `.cjs` 和 `index.html` 内联脚本；
+3. 冒烟测试：`tests/check.cjs`；
+4. 契约测试：在临时副本中运行 `tests/contract.cjs`，不写仓库内调用日志。
+
+任一步失败都会以非 0 状态退出，并打印失败步骤和原因。
+
+安装提交前钩子：
+
+```bash
+git config core.hooksPath .githooks
+```
+
+安装后每次 `git commit` 都会自动运行同一门禁；未通过时提交被拦下。不要用 `git commit --no-verify` 绕过。卸载钩子：
+
+```bash
+git config --unset core.hooksPath
+```
 
 ## 数据说明
 
@@ -147,10 +178,26 @@ https://wyzazzy.github.io/shitangzuoye/
 
 ```
 index.html                            唯一交付文件（内联 CSS + JS + 演示数据）
+AGENTS.md                             过程约束与检查映射
 README.md                             本说明
-.gitignore                            
+CONTEXT.md                            项目上下文
+.gitignore
+docs/                                 字段表、接口约定、工具边界
+tests/                                冒烟、契约与实验证据脚本
+scripts/                              边界检查与质量门禁
+.githooks/pre-commit                  提交前钩子
+tools/                                本地只读菜单查询工具
+logs/                                 工具调用记录
+assets/screenshots/                   界面截图
 第1-2周报告-选题范围与首次运行.md
 第3-4周报告-两类用户与管理端主路径.md
+氛围报告03-数据与约定.md
+氛围报告04-排错与对照记录.md
+氛围报告05-测试与外部能力.md
+氛围报告06-过程约束与质量门禁.md
+深技大食堂-菜单数据导览.md
+班级-202600103016-吴亚泽-深技大食堂.md
+班级-202600103016-吴亚泽-深技大食堂.pptx
 ```
 
 ## 后续可扩展

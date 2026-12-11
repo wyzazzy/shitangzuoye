@@ -950,7 +950,7 @@ function dishCover(d,style,inner){
 function dishRev(id){return db.reviews.filter(r=>r.dishId===id&&!r.removed)}
 function dishRating(id){const rs=dishRev(id);return rs.length?rs.reduce((a,b)=>a+b.rating,0)/rs.length:0}
 function windowAvg(wid){
-  const rs=db.reviews.filter(r=>!r.removed&&db.dishes.some(d=>d.id===r.dishId&&d.windowId===wid));
+  const rs=db.reviews.filter(r=>!r.removed&&db.dishes.some(d=>d.id===r.dishId&&d.windowId===wid&&!d.removed));
   return{avg:rs.length?rs.reduce((a,b)=>a+b.rating,0)/rs.length:0,count:rs.length};
 }
 function liveDishes(){return db.dishes.filter(d=>!d.removed)}
@@ -1848,10 +1848,20 @@ Object.assign(ACTIONS,{
     if(!name){toast('请填写菜名','err');$('#nn').focus();return}
     const meals=[...($('#nm')?.selectedOptions||[])].map(o=>o.value);
     if(!meals.length){toast('至少选择一个供餐时段','err');return}
+    const rawPrice=$('#np')?.value;
+    const price=rawPrice===''?15:+rawPrice;
+    if(!Number.isFinite(price)||price<1||price>99){
+      toast('请输入 1–99 之间的价格','err');$('#np').focus();return;
+    }
+    const macro=(id)=>{const raw=$('#'+id)?.value;return raw===''?0:+raw};
+    const protein=macro('npr'),fat=macro('nf'),carb=macro('nc');
+    if([protein,fat,carb].some(v=>!Number.isFinite(v)||v<0)){
+      toast('营养值必须为不小于 0 的数字','err');return;
+    }
     const tags=($('#nt')?.value||'').split(',').map(s=>s.trim()).filter(Boolean);
     const d={id:'d'+uid(),windowId:$('#nw').value,name,
-      price:Math.max(1,+$('#np').value||15),kcal:Math.max(1,+$('#nk').value||600),
-      protein:+$('#npr').value||0,fat:+$('#nf').value||0,carb:+$('#nc').value||0,
+      price,kcal:Math.max(1,+$('#nk').value||600),
+      protein,fat,carb,
       tags,meals,removed:false};
     db.dishes.push(d);
     const w=W(d.windowId);

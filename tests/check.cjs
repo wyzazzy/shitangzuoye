@@ -1,5 +1,5 @@
-/* 实验 4 通检与对照脚本
-   用法：node tests/check.cjs          跑 11 条通检（10 条主路径 + 1 条失败路径）
+/* 实验 4/6 通检与对照脚本
+   用法：node tests/check.cjs          跑 15 条通检（含主路径、失败路径与两条边界回归）
         node tests/check.cjs --bench  对"按食堂+餐次筛选菜单"测 50 次
    与 verify.cjs 一样用最小 DOM 桩加载 index.html，经文档级事件委托触发动作。
 */
@@ -192,6 +192,67 @@ check('C9', '切回学生', 'role=student 且进后台被拦', `role=${env.read(
   await Promise.resolve();
   check('C11', '取消删除', '点取消后记录数不变', `meals ${beforeCancel}->${env.read().meals.length}`,
     env.read().meals.length === beforeCancel);
+
+  // C13 / 下架菜不计入窗口均分
+  const rankDb = env.read();
+  const rankWindow = rankDb.windows.find(w =>
+    !w.removed && rankDb.dishes.some(d =>
+      !d.removed && d.windowId === w.id &&
+      rankDb.reviews.some(r => !r.removed && r.dishId === d.id)));
+  const rankDish = rankDb.dishes.find(d =>
+    !d.removed && d.windowId === rankWindow.id &&
+    rankDb.reviews.some(r => !r.removed && r.dishId === d.id));
+  const beforeRank = env.set(`windowAvg('${rankWindow.id}')`);
+  const removedReviewCount = rankDb.reviews.filter(r =>
+    !r.removed && r.dishId === rankDish.id).length;
+  env.set(`D('${rankDish.id}').removed=true; render()`);
+  const afterRank = env.set(`windowAvg('${rankWindow.id}')`);
+  const afterDb = env.read();
+  const expectedReviews = afterDb.reviews.filter(r =>
+    !r.removed && afterDb.dishes.some(d =>
+      d.id === r.dishId && d.windowId === rankWindow.id && !d.removed));
+  const expectedAvg = expectedReviews.length
+    ? expectedReviews.reduce((a, b) => a + b.rating, 0) / expectedReviews.length
+    : 0;
+  env.set(`D('${rankDish.id}').removed=false; render()`);
+  check('C13', '下架后窗口均分', '下架菜评价不再计入窗口均分',
+    `count ${beforeRank.count}->${afterRank.count}, 期望 ${expectedReviews.length}, avg=${afterRank.avg.toFixed(3)}`,
+    afterRank.count === beforeRank.count - removedReviewCount &&
+    afterRank.count === expectedReviews.length &&
+    Math.abs(afterRank.avg - expectedAvg) < 1e-9);
+
+  // C14 / 新增菜价格与营养边界
+  fire(env, 'switch-role', { role: 'admin' });
+  env.set("state.view='admin'; render()");
+  fire(env, 'add-dish');
+  const beforeDish = env.read().dishes.length;
+  env.el('nw').value = 'w2';
+  env.el('nn').value = '边界测试菜';
+  env.el('nk').value = '600';
+  env.el('nt').value = '';
+  env.el('nm').selectedOptions = [{ value: 'lunch' }];
+  env.el('np').value = '500';
+  env.el('npr').value = '30';
+  env.el('nf').value = '25';
+  env.el('nc').value = '60';
+  fire(env, 'create-dish');
+  const priceToast = lastToast(env);
+  const afterBadPrice = env.read().dishes.length;
+  env.el('np').value = '15';
+  env.el('npr').value = '-5';
+  fire(env, 'create-dish');
+  const macroToast = lastToast(env);
+  const afterBadMacro = env.read().dishes.length;
+  env.el('npr').value = '30';
+  fire(env, 'create-dish');
+  const afterGood = env.read().dishes.length;
+  const created = env.read().dishes.at(-1);
+  check('C14', '新增菜边界', '价格 500 / 营养 -5 被拒，合法值写入',
+    `price=${priceToast}; macro=${macroToast}; dishes ${beforeDish}->${afterBadPrice}->${afterBadMacro}->${afterGood}`,
+    afterBadPrice === beforeDish && afterBadMacro === beforeDish &&
+    afterGood === beforeDish + 1 &&
+    priceToast.includes('1–99') && macroToast.includes('营养值') &&
+    created.price === 15 && created.protein === 30);
 
   console.log('编号 | 步骤 | 期望 | 实际 | 结果');
   for (const r of results) console.log(r.join(' | '));

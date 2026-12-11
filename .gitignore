@@ -7,3 +7,10 @@ Thumbs.db
 
 # IDE 本机数据（不属于项目内容，不推送）
 .codebuddy/
+
+# 本机环境、凭据与依赖产物
+.env
+.env.*
+node_modules/
+coverage/
+*.tmp

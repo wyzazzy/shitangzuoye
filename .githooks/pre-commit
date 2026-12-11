@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+
+command -v node >/dev/null 2>&1 || {
+  echo "提交被拦下：未找到 node，请安装 Node 18+ 并重新打开终端" >&2
+  exit 1
+}
+
+node scripts/quality-gate.cjs --staged
