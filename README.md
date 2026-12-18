@@ -20,19 +20,43 @@ https://wyzazzy.github.io/shitangzuoye/
 
 ## 快速开始
 
-**双击 `index.html` 即可**（单个 HTML 文件，零依赖、零构建、可离线）。
+### 安装
 
-可选的本地静态服务：
+- 运行页面本身：**不需要安装 Node、Python 或任何依赖，也不需要构建**。
+- 可选本地静态服务：安装 Python 3。
+- 可选质量门禁与测试：安装 Node.js 18+（页面本身不依赖 Node）。
+
+### 配置
+
+- 不需要配置项、环境变量、密钥或账号，也没有 `.env`。
+- 数据只保存在浏览器 `localStorage` 的 `sztu_canteen_db_v1` 键下，不上传服务器。
+- 换浏览器或清除站点数据会丢失本机记录。
+
+### 启动
+
+**方式一（推荐）**：直接双击 `index.html`，浏览器即可打开完整页面。
+
+**方式二**：在项目根目录启动本地静态服务：
 
 ```bash
 python -m http.server 8000
 # 浏览器访问 http://localhost:8000
 ```
 
-> 若在容器 / 远程环境里起服务，追加 `--bind 0.0.0.0`；只绑 `127.0.0.1` 会导致外部浏览器打不开。
-> 页面本身不需要 Node；只有质量门禁和测试脚本需要 Node 18+。
+如果 8000 被占用，换一个端口：
 
-首次进入填写昵称、学号（选填）并选择身份即可开始使用，无需注册密码。
+```bash
+python -m http.server 8765
+# 浏览器访问 http://localhost:8765
+```
+
+> 若在容器 / 远程环境里起服务，追加 `--bind 0.0.0.0`；只绑 `127.0.0.1` 会导致外部浏览器打不开。
+> 首次进入填写昵称、学号（选填）并选择身份即可开始使用，无需注册密码。
+
+### 停止
+
+- 双击方式：关闭浏览器标签页即可。
+- 静态服务方式：在启动服务的终端按 `Ctrl+C`。
 
 ## 五大食堂
 
@@ -109,6 +133,22 @@ git config core.hooksPath .githooks
 git config --unset core.hooksPath
 ```
 
+## 健康检查
+
+先按上面的方式启动本地静态服务，再在另一个终端执行：
+
+```bash
+node scripts/health-check.cjs
+```
+
+默认检查 `http://127.0.0.1:8000/`；如果用了 8765 端口：
+
+```bash
+HEALTH_URL=http://127.0.0.1:8765/ node scripts/health-check.cjs
+```
+
+健康检查验证 HTTP 200、页面标题与 `sztu_canteen_db_v1` 标记存在、外部 HTTP 引用为 0；服务未启动时打印 `ECONNREFUSED` 并以非 0 退出。
+
 ## 交付打包
 
 提交前先确认工作区干净，再从当前提交生成只含受跟踪文件的 zip：
@@ -150,7 +190,7 @@ https://github.com/wyzazzy/shitangzuoye.git
 本项目对应的命令已经写好，直接复制即可：
 
 ```bash
-cd /home/wyz/CodeBuddy/101
+cd shitangzuoye
 git remote add origin https://github.com/wyzazzy/shitangzuoye.git
 git push -u origin main
 ```

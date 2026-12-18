@@ -14,6 +14,7 @@
 - **安全与交互**：所有用户输入渲染前转义；删除流水、下架、恢复初始数据均有二次确认；无权限进后台被拦并回菜单；下架菜学生端立即不可见。
 - **测试**：`tests/check.cjs` 冒烟 15 条（含失败/被拦路径和 C13/C14 两条边界回归；只有实际断言失败才退出码 1）；`tests/verify.cjs` 是实验 3 的打印式证据脚本，**不纳入门禁**；`tests/contract.cjs` 契约测试 4 条（依据 `docs/tool-boundary.md`）。最近一次运行冒烟 **15/15**、契约 **4/4** 全绿；真人浏览器点击实测尚未完成。
 - **过程约束与门禁**：`AGENTS.md` 规定允许/禁止范围、密钥与依赖禁令、完成定义；`scripts/check-boundaries.cjs` 检查暂存区路径、密钥、外链和存储键；`scripts/quality-gate.cjs` 串起边界、语法、冒烟与契约检查；`.githooks/pre-commit` 在提交前运行同一门禁。Node 18+，无第三方 npm 依赖；契约测试在临时副本中运行，不写仓库内 `logs/tool-calls.jsonl`。
+- **健康检查**：`scripts/health-check.cjs` 检查本地静态服务的 HTTP 200、页面标记和外链为 0；服务未启动时返回非 0 并打印 `ECONNREFUSED`。
 - **工具**：`tools/menu-query.cjs` 是本地只读菜单查询工具，仅用 Node 内置模块，不接远程服务；边界见 `docs/tool-boundary.md`，调用记录 `logs/tool-calls.jsonl`。
 - **文档**：`AGENTS.md` 过程约束、`docs/data-fields.md` 字段表、`docs/api.md` 核心接口约定、`docs/tool-boundary.md` 工具边界；报告有第 1–2 周、第 3–4 周、氛围报告 03–06。
 - **版本**：本地 `main` 保留实验 6 的代码与报告提交；远端同步状态以 `git status` 为准。
