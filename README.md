@@ -238,7 +238,8 @@ scripts/                              边界检查与质量门禁
 .githooks/pre-commit                  提交前钩子
 tools/                                本地只读菜单查询工具
 logs/                                 工具调用记录
-assets/screenshots/                   界面截图
+assets/screenshots/                   界面截图（含结课报告用 *-v2.png）
+assets/diagrams/                      结课报告流程图
 第1-2周报告-选题范围与首次运行.md
 第3-4周报告-两类用户与管理端主路径.md
 氛围报告03-数据与约定.md

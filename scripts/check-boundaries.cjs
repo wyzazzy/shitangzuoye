@@ -16,9 +16,13 @@ const ALLOW_EXACT = new Set([
   '氛围报告06-过程约束与质量门禁.md',
   '氛围报告07-交付准备与自测.md',
   '班级-202600103016-吴亚泽-深技大食堂.md',
-  '班级-202600103016-吴亚泽-深技大食堂.pptx'
+  '班级-202600103016-吴亚泽-深技大食堂.pptx',
+  'assets/screenshots/menu-home-v2.png',
+  'assets/screenshots/feedback-admin-v2.png',
+  'assets/screenshots/admin-overview-v2.png',
+  'assets/screenshots/admin-feedback-v2.png'
 ]);
-const ALLOW_PREFIX = ['tests/', 'docs/', 'scripts/', '.githooks/'];
+const ALLOW_PREFIX = ['tests/', 'docs/', 'scripts/', '.githooks/', 'assets/diagrams/'];
 const SECRET_PATTERNS = [
   ['GitHub token', /\bghp_[A-Za-z0-9]{20,}\b/],
   ['GitHub fine-grained token', /\bgithub_pat_[A-Za-z0-9_]{20,}\b/],

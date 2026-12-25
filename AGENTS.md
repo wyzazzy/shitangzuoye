@@ -19,13 +19,18 @@
 - `氛围报告07-交付准备与自测.md`
 - `班级-202600103016-吴亚泽-深技大食堂.md`（结课报告）
 - `班级-202600103016-吴亚泽-深技大食堂.pptx`（结课演示 PPT）
+- `assets/screenshots/menu-home-v2.png`
+- `assets/screenshots/feedback-admin-v2.png`
+- `assets/screenshots/admin-overview-v2.png`
+- `assets/screenshots/admin-feedback-v2.png`
+- `assets/diagrams/**`
 
 超出白名单的文件一律先停下来说明理由，不得先改后报。
 
 ## 2. 禁止改动的地方
 
 - `logs/**`：调用记录是证据，不由功能改动或测试顺手改写。
-- `assets/**`：截图属于已交付材料，本次不改。
+- `assets/**`：既有截图属于已交付材料，不改；本次只允许新增第 1 节列出的四张 `*-v2.png` 新截图与 `assets/diagrams/**` 流程图。
 - 旧报告：第 1–2 周、第 3–4 周、氛围报告 03–05、菜单数据导览；本次结课报告与演示 PPT 单独允许修改。
 - `tools/**`：本地菜单查询工具本次只读；契约测试用临时副本，不修改工具。
 - `.git/**`、`backup/**`：版本库和旧仓库备份不属于项目内容。
