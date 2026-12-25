@@ -14,7 +14,8 @@ const ALLOW_EXACT = new Set([
   'AGENTS.md',
   '.gitignore',
   '氛围报告06-过程约束与质量门禁.md',
-  '氛围报告07-交付准备与自测.md'
+  '氛围报告07-交付准备与自测.md',
+  '班级-202600103016-吴亚泽-深技大食堂.md'
 ]);
 const ALLOW_PREFIX = ['tests/', 'docs/', 'scripts/', '.githooks/'];
 const SECRET_PATTERNS = [
